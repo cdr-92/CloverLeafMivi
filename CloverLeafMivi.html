@@ -754,8 +754,13 @@
                                     </div>
                                 </div>
 
+                                <!-- Photo Caption Pill -->
+                                <p id="detailPhotoCaption" class="mt-2.5 text-center text-[11px] text-sage-300/90 max-w-[295px] px-2">
+                                    Pintu Masuk Blok M Square
+                                </p>
+
                                 <!-- Photo Dots Indicator -->
-                                <div id="detailPhotoDots" class="mt-3 flex items-center justify-center gap-1.5 min-h-[16px]"></div>
+                                <div id="detailPhotoDots" class="mt-2 flex items-center justify-center gap-1.5 min-h-[16px]"></div>
                             </div>
 
                         </div>
@@ -863,77 +868,123 @@
 
         <div class="max-w-4xl w-full flex flex-col items-center text-center">
             <div class="relative max-h-[75vh] rounded-2xl overflow-hidden border border-sage-300/50 shadow-[0_0_55px_rgba(163,217,119,0.3)] bg-obsidian-900">
-                <img id="lightboxImg" src="" alt="Dokumentasi MIVI" class="max-h-[74vh] w-auto object-contain mx-auto">
+                <img id="lightboxImg" alt="Dokumentasi MIVI" class="max-h-[74vh] min-w-[260px] min-h-[320px] w-auto object-contain mx-auto">
             </div>
             <div class="mt-4 max-w-xl">
-                <p id="lightboxLeafTag" class="text-[10px] font-bold tracking-[0.25em] text-gold-400 uppercase"></p>
-                <h4 id="lightboxTitle" class="font-cinzel text-xl sm:text-2xl font-bold text-glow uppercase mt-1"></h4>
-                <p id="lightboxCaption" class="mt-1 text-xs sm:text-sm text-sage-200/90"></p>
+                <p id="lightboxLeafTag" class="text-[10px] font-bold tracking-[0.24em] text-gold-400 uppercase"></p>
+                <h3 id="lightboxTitle" class="font-cinzel text-lg sm:text-xl font-bold text-glow uppercase mt-0.5"></h3>
+                <p id="lightboxCaption" class="text-xs text-sage-200/90 mt-1"></p>
             </div>
         </div>
     </div>
 
-    <!-- ==================== LOCKED ARCHIVE DATA & INTERACTION LOGIC ==================== -->
     <script>
-        // Custom Illustrated Relic Frame Generator (representing each documented moment cleanly with zero external network failures)
-        function createDocumentedMomentVisual(roman, leafBadge, sceneTitle, photoLabel, subCaption, accentHex = '#a3d977') {
-            const heartLeaf = `M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z`;
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
-                <defs>
-                    <radialGradient id="relicBg" cx="50%" cy="42%" r="68%">
-                        <stop offset="0%" stop-color="#1d3829"/>
-                        <stop offset="58%" stop-color="#0e1c14"/>
-                        <stop offset="100%" stop-color="#070f0b"/>
-                    </radialGradient>
-                    <linearGradient id="archStroke" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.85"/>
-                        <stop offset="50%" stop-color="${accentHex}" stop-opacity="0.6"/>
-                        <stop offset="100%" stop-color="#d4f2b8" stop-opacity="0.3"/>
-                    </linearGradient>
-                </defs>
-                <rect width="480" height="600" fill="url(#relicBg)"/>
-                
-                <!-- Roman Arch Border -->
-                <path d="M 32,568 L 32,230 A 208,208 0 0,1 448,230 L 448,568 Z" fill="rgba(13,25,18,0.65)" stroke="url(#archStroke)" stroke-width="2"/>
-                <path d="M 44,556 L 44,232 A 196,196 0 0,1 436,232 L 436,556 Z" fill="none" stroke="#d4f2b8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 4"/>
+        function escapeSvgXml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;');
+        }
 
-                <!-- Top Roman Numeral & Leaf Tag -->
-                <text x="240" y="92" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="14" font-weight="bold" letter-spacing="5">KARTU ${roman}</text>
-                <text x="240" y="116" text-anchor="middle" fill="#a3d977" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="4">${leafBadge}</text>
+        // Custom Symmetrical Clover Tarot SVG Fallback Generator (Prevents Broken Images in Preview)
+        function createDocumentedMomentVisual(roman, leafBadge, title, counterText, subtitleText) {
+            const safeRoman = escapeSvgXml(roman);
+            const safeLeaf = escapeSvgXml(leafBadge);
+            const safeTitle = escapeSvgXml(title);
+            const safeCounter = escapeSvgXml(counterText);
+            const safeSub = escapeSvgXml(subtitleText);
+            const heartLeaf = 'M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z';
 
-                <!-- Astrolabe Halo & Symmetrical 4-Leaf Clover -->
-                <circle cx="240" cy="272" r="108" fill="none" stroke="#a3d977" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4"/>
-                <circle cx="240" cy="272" r="88" fill="none" stroke="#d4af37" stroke-opacity="0.32" stroke-width="1"/>
-                
-                <g transform="translate(240, 272) scale(1.1)">
-                    <path d="M 0,8 C -3,40 -12,68 -24,84" fill="none" stroke="#d4f2b8" stroke-width="2.2" stroke-linecap="round"/>
-                    <g transform="rotate(0)">
-                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
-                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+                    <defs>
+                        <radialGradient id="bgGrad" cx="50%" cy="38%" r="70%">
+                            <stop offset="0%" stop-color="#1e3829"/>
+                            <stop offset="55%" stop-color="#0d1912"/>
+                            <stop offset="100%" stop-color="#070f0b"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="400" height="500" fill="url(#bgGrad)"/>
+                    <rect x="16" y="16" width="368" height="468" rx="22" fill="none" stroke="#a3d977" stroke-opacity="0.4" stroke-width="1.5"/>
+                    <rect x="24" y="24" width="352" height="452" rx="18" fill="none" stroke="#d4af37" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="5 4"/>
+                    <text x="200" y="64" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="12" font-weight="bold" letter-spacing="3">${safeLeaf}</text>
+                    <text x="200" y="92" text-anchor="middle" fill="#d4f2b8" font-family="Georgia, serif" font-size="22" font-weight="bold" letter-spacing="4">MOMEN ${safeRoman}</text>
+                    <circle cx="200" cy="228" r="96" fill="none" stroke="#a3d977" stroke-opacity="0.28" stroke-width="1.2"/>
+                    <circle cx="200" cy="228" r="82" fill="none" stroke="#d4af37" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3"/>
+                    <g transform="translate(200, 228) scale(1.05)">
+                        <path d="M 0,10 C -3,44 -12,72 -25,92" stroke="#d4f2b8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        <g transform="rotate(0)">
+                            <path d="${heartLeaf}" fill="#5e8748" fill-opacity="0.45" stroke="#d4f2b8" stroke-width="1.8"/>
+                        </g>
+                        <g transform="rotate(90)">
+                            <path d="${heartLeaf}" fill="#5e8748" fill-opacity="0.45" stroke="#d4f2b8" stroke-width="1.8"/>
+                        </g>
+                        <g transform="rotate(180)">
+                            <path d="${heartLeaf}" fill="#5e8748" fill-opacity="0.45" stroke="#d4f2b8" stroke-width="1.8"/>
+                        </g>
+                        <g transform="rotate(270)">
+                            <path d="${heartLeaf}" fill="#5e8748" fill-opacity="0.45" stroke="#d4f2b8" stroke-width="1.8"/>
+                        </g>
+                        <circle cx="0" cy="0" r="7" fill="#070f0b" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="3" fill="#e9f9db"/>
                     </g>
-                    <g transform="rotate(90)">
-                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
-                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
-                    </g>
-                    <g transform="rotate(180)">
-                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
-                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
-                    </g>
-                    <g transform="rotate(270)">
-                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
-                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
-                    </g>
-                    <circle cx="0" cy="0" r="6.5" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
-                    <circle cx="0" cy="0" r="3" fill="#e9f9db"/>
-                </g>
+                    <text x="200" y="368" text-anchor="middle" fill="#e9f9db" font-family="Georgia, serif" font-size="14" font-weight="bold">${safeTitle}</text>
+                    <text x="200" y="392" text-anchor="middle" fill="#a3d977" font-family="sans-serif" font-size="11">${safeSub}</text>
+                    <text x="200" y="438" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="2.5">${safeCounter}</text>
+                </svg>
+            `.trim();
 
-                <!-- Documented Photo Title & Caption Plate -->
-                <rect x="64" y="418" width="352" height="106" rx="14" fill="rgba(7,15,11,0.85)" stroke="rgba(163,217,119,0.35)" stroke-width="1"/>
-                <text x="240" y="446" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="3">${photoLabel}</text>
-                <text x="240" y="474" text-anchor="middle" fill="#e9f9db" font-family="Georgia, serif" font-size="16" font-weight="bold">${sceneTitle}</text>
-                <text x="240" y="500" text-anchor="middle" fill="#a3d977" font-family="sans-serif" font-size="11">${subCaption}</text>
-            </svg>`;
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // Multi-Tier Smart Local Folder Photo Fallback Handler (Zero Broken Image Guarantee)
+        function handleSmartImgError(imgEl) {
+            const primary = imgEl.dataset.primary || '';
+            const secondary = imgEl.dataset.secondary || '';
+            const basePrimary = primary.replace(/\.[^.]+$/, '');
+            const baseSecondary = secondary.replace(/\.[^.]+$/, '');
+            const upperExtPrimary = primary.replace(/\.([a-z0-9]+)$/i, (_, ext) => '.' + ext.toUpperCase());
+
+            const candidates = [
+                basePrimary ? `${basePrimary}.jpg` : '',
+                basePrimary ? `${basePrimary}.webp` : '',
+                basePrimary ? `${basePrimary}.png` : '',
+                basePrimary ? `${basePrimary}.jpeg` : '',
+                basePrimary ? `${basePrimary}.JPG` : '',
+                basePrimary ? `${basePrimary}.WEBP` : '',
+                basePrimary ? `${basePrimary}.PNG` : '',
+                secondary,
+                baseSecondary ? `${baseSecondary}.jpg` : '',
+                baseSecondary ? `${baseSecondary}.webp` : '',
+                baseSecondary ? `${baseSecondary}.png` : '',
+                primary ? `OurCloverLeaf/${primary}` : '',
+                upperExtPrimary !== primary ? upperExtPrimary : ''
+            ].filter((item, index, arr) => Boolean(item) && item !== imgEl.getAttribute('src') && arr.indexOf(item) === index);
+
+            const stage = parseInt(imgEl.dataset.fallbackStage || '0', 10);
+            if (stage < candidates.length) {
+                imgEl.dataset.fallbackStage = String(stage + 1);
+                imgEl.src = candidates[stage];
+            } else if (imgEl.dataset.svgFallback) {
+                imgEl.onerror = null;
+                imgEl.src = imgEl.dataset.svgFallback;
+            }
+        }
+
+        // Normalize string or object photo entry so .primary / .caption are never undefined
+        function normalizePhotoEntry(photoItem, mem, idx) {
+            if (typeof photoItem === 'string') {
+                const cleanFile = photoItem.replace(',', '.');
+                return {
+                    primary: cleanFile,
+                    secondary: '',
+                    fallbackUrl: createDocumentedMomentVisual(mem.roman, mem.leafBadge, mem.title, `DOKUMENTASI ${idx + 1} / ${mem.photos.length}`, mem.timeLocation),
+                    caption: `${mem.title} — Frame ${idx + 1}`
+                };
+            }
+            return photoItem;
         }
 
         // 100% LOCKED (READ-ONLY) MEMORIES ARCHIVE FOR MIVI (MILY & VERN)
@@ -948,7 +999,14 @@
                 theMoment: 'Ini tempat awal kita bertemu, dimana kita tidak tahu arah hingga nyasar ntah kemana walau akhirnya kita tetap berjumpa :>',
                 coreMemory: 'Apiw liat caca dari atas tanggaa, laluu caca kaget dan barang-barangnya berjatuhan xixixixi',
                 song: 'Golden Hour - JVKE',
-                photos: ["momen1.jpg"]
+                photos: [
+                    {
+                        primary: 'momen1.jpg',
+                        secondary: '1000142404.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('I', 'LEAF I • HOPE', 'Pintu Masuk Blok M Square', 'DOKUMENTASI 1 / 1', '12:00 • Titik Awal Pertemuan MIVI'),
+                        caption: 'Pintu Masuk Blok M Square'
+                    }
+                ]
             },
             {
                 id: 2,
@@ -960,7 +1018,32 @@
                 theMoment: 'Momen ketika kita masuk JWF, jujur overated but tetep seru please karena ada caca dan kita keliling-keliling, meskipun ga sesuai ekspektasi tapi caca bikin pengalamannya jadi sempurna sihh :>',
                 coreMemory: 'CACA CAKEPP BANGET YAHH?!?!?! DAYUMM JADI PENGEN BELI KAMERA EHEHEHEH',
                 song: 'Until I Found You — Stephen Sanchez',
-                photos: ["momen2-1.jpg", "momen2-2.jpg", "momen2-3.jpg", "momen2-4.jpg"]
+                photos: [
+                    {
+                        primary: 'momen2-1.jpg',
+                        secondary: '1000140955.webp',
+                        fallbackUrl: createDocumentedMomentVisual('II', 'LEAF II • FAITH', 'JWF Blok M — Frame 1', 'DOKUMENTASI 1 / 4', 'Sweater Maroon & Boots Cokelat'),
+                        caption: 'JWF Blok M — Frame 1'
+                    },
+                    {
+                        primary: 'momen2-2.jpg',
+                        secondary: '1000140957.webp',
+                        fallbackUrl: createDocumentedMomentVisual('II', 'LEAF II • FAITH', 'JWF Blok M — Frame 2', 'DOKUMENTASI 2 / 4', 'Sudut Latar Tradisional JWF'),
+                        caption: 'JWF Blok M — Frame 2'
+                    },
+                    {
+                        primary: 'momen2-3.jpg',
+                        secondary: '1000142476.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('II', 'LEAF II • FAITH', 'Instalasi Cahaya Ungu — Frame 3', 'DOKUMENTASI 3 / 4', 'Instalasi Cahaya Pohon JWF'),
+                        caption: 'Instalasi Cahaya Ungu — Frame 3'
+                    },
+                    {
+                        primary: 'momen2-4.jpg',
+                        secondary: '1000142477.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('II', 'LEAF II • FAITH', 'Langit Berbintang — Frame 4', 'DOKUMENTASI 4 / 4', 'Proyeksi Langit Malam JWF'),
+                        caption: 'Langit Berbintang — Frame 4'
+                    }
+                ]
             },
             {
                 id: 3,
@@ -972,7 +1055,26 @@
                 theMoment: 'MOMEN KEJAYAAN APIW AHAHAHAHA! disini lah apiw bisa dekat-dekat dan bermanja denganmu dan kita mengenggam tangan sepanjang film :P',
                 coreMemory: 'CACA CAKEP BANGET PLEASEE AJSHAJHSJAHS, APIW LEBIH BANYAK MANDANG KAMU DARIPADA FILMNYA :>',
                 song: 'Rahasia - Payung Teduh',
-                photos: ["momen3-1.jpg", "momen3-2.jpg", "momen3-3.jpg"]
+                photos: [
+                    {
+                        primary: 'momen3-1.jpg',
+                        secondary: '1000141038.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('III', 'LEAF II • FAITH', 'Selfie Berdua & Tiket XXI', 'DOKUMENTASI 1 / 3', 'Apiw & Caca Memegang Tiket'),
+                        caption: 'Selfie Berdua & Tiket XXI'
+                    },
+                    {
+                        primary: 'momen3-2.jpg',
+                        secondary: '1000140997.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('III', 'LEAF II • FAITH', 'Di Dalam Studio Bioskop', 'DOKUMENTASI 2 / 3', 'Momen Bermanja Sepanjang Film'),
+                        caption: 'Di Dalam Studio Bioskop'
+                    },
+                    {
+                        primary: 'momen3-3.jpg',
+                        secondary: '1000142405.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('III', 'LEAF II • FAITH', 'Tiket 3726 MDPL • Row F Seat 9 & 10', 'DOKUMENTASI 3 / 3', 'Sat, 12-Dec • 15:25 WIB'),
+                        caption: 'Tiket 3726 MDPL • Row F Seat 9 & 10'
+                    }
+                ]
             },
             {
                 id: 4,
@@ -984,7 +1086,32 @@
                 theMoment: 'FIRST TIME PHOTOBOOTH DAN INI LUCUU BANGETT PLEASEEE! KITA SAMA-SAMA PERTAMA KALI TAPI TERNYATA SESERU ITUU! WAJIB SIHH!',
                 coreMemory: 'we took something from eachother👀',
                 song: 'Blessed - Daniel Caesar',
-                photos: ["momen4-1.jpg", "momen4-2.jpg"]
+                photos: [
+                    {
+                        primary: 'momen4-1.jpg',
+                        secondary: '1000141165.png',
+                        fallbackUrl: createDocumentedMomentVisual('IV', 'LEAF II • FAITH', 'Photobooth Strip — Set 1', 'DOKUMENTASI 1 / 4', 'Outfit Maroon Serasi di Bilik Foto'),
+                        caption: 'Photobooth Strip — Set 1'
+                    },
+                    {
+                        primary: 'momen4-2.jpg',
+                        secondary: '1000141170.png',
+                        fallbackUrl: createDocumentedMomentVisual('IV', 'LEAF II • FAITH', 'Photobooth Strip @portrait.go', 'DOKUMENTASI 2 / 4', 'Pose Hati & Pipi Bersama'),
+                        caption: 'Photobooth Strip @portrait.go'
+                    },
+                    {
+                        primary: 'momen4-3.jpg',
+                        secondary: '1000141166.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('IV', 'LEAF II • FAITH', 'Photobooth Frame — Pose 1', 'DOKUMENTASI 3 / 4', 'Caca Mengintip dari Balik Lengan'),
+                        caption: 'Photobooth Frame — Pose 1'
+                    },
+                    {
+                        primary: 'momen4-4.jpg',
+                        secondary: '1000141168.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('IV', 'LEAF II • FAITH', 'Photobooth Frame — Pose 2', 'DOKUMENTASI 4 / 4', 'Sama-Sama Menutup Wajah'),
+                        caption: 'Photobooth Frame — Pose 2'
+                    }
+                ]
             },
             {
                 id: 5,
@@ -996,7 +1123,56 @@
                 theMoment: 'LIBRARY DATE!! disinii seruu banget pleasee kita keliling perpustakaan dan mencarii bukuu yang kita mauu dann bacaa barengg! udah gituuu mainn gamess banyakk :3',
                 coreMemory: 'kitaa mainn abcd 5 dasar, dengerin apiw yapping tentang blackhole, dan bermain ML :P',
                 song: 'You - Wave To Earth',
-                photos: ["momen5-1.jpg", "momen5-2.jpg", "momen5-3.jpg", "momen5-4.jpg", "momen5-5.jpg", "momen5-6,jpg", "momen5-7.jpg"]
+                photos: [
+                    {
+                        primary: 'momen5-1.jpg',
+                        secondary: '1000141991.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Memilih Buku di Rak TIM', 'DOKUMENTASI 1 / 8', 'Caca Memegang Novel "Komet"'),
+                        caption: 'Memilih Buku di Rak TIM'
+                    },
+                    {
+                        primary: 'momen5-2.jpg',
+                        secondary: '1000141294.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Menjangkau Rak Atas', 'DOKUMENTASI 2 / 8', 'Mencari Bacaan Favorit Berdua'),
+                        caption: 'Menjangkau Rak Atas'
+                    },
+                    {
+                        primary: 'momen5-3.jpg',
+                        secondary: '1000141292.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Senyum Caca di Perpustakaan', 'DOKUMENTASI 3 / 8', 'Candid Menghadap Kamera'),
+                        caption: 'Senyum Caca di Perpustakaan'
+                    },
+                    {
+                        primary: 'momen5-4.jpg',
+                        secondary: '1000141296.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Buku Komet — Tere Liye', 'DOKUMENTASI 4 / 8', 'Novel "Komet" Tere Liye'),
+                        caption: 'Buku Komet — Tere Liye'
+                    },
+                    {
+                        primary: 'momen5-5.jpg',
+                        secondary: '1000141298.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Lorong Perpustakaan Ismail Marzuki', 'DOKUMENTASI 5 / 8', 'Suasana Tenang Library Date'),
+                        caption: 'Lorong Perpustakaan Ismail Marzuki'
+                    },
+                    {
+                        primary: 'momen5-6.jpg',
+                        secondary: '1000141303.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Black Holes & Komet di Meja Baca', 'DOKUMENTASI 6 / 8', 'Kacamata & Bacaan di Meja'),
+                        caption: 'Black Holes & Komet di Meja Baca'
+                    },
+                    {
+                        primary: 'momen5-7.jpg',
+                        secondary: '1000141305.webp',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Caca di Tepi Jendela', 'DOKUMENTASI 7 / 8', 'Bertopang Dagu dengan Kalung Clover'),
+                        caption: 'Caca di Tepi Jendela'
+                    },
+                    {
+                        primary: 'momen5-8.jpg',
+                        secondary: '1000141367.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('V', 'LEAF III • LOVE', 'Selfie Berdua di Perpustakaan', 'DOKUMENTASI 8 / 8', 'Outfit Hitam Serasi MIVI'),
+                        caption: 'Selfie Berdua di Perpustakaan'
+                    }
+                ]
             },
             {
                 id: 6,
@@ -1008,7 +1184,26 @@
                 theMoment: 'INI LUCU BANGET PLEASEEE! APIWW JALANII CHALLENGE MINUM KOPI 4 SHOT DAN KITA MAKAN BERSAMA :>',
                 coreMemory: 'Kopi kenangan 4 shot dan lagu cafe kala itu AJSHJAHSJAHSJHS',
                 song: 'Berdua Saja - Payung Teduh',
-                photos: ["momen6-1.jpg", "momen6-2.jpg", "momen6-3.jpg"]
+                photos: [
+                    {
+                        primary: 'momen6-1.jpg',
+                        secondary: '1000142409.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VI', 'LEAF III • LOVE', 'Kantin TIM — Momen 1', 'DOKUMENTASI 1 / 3', 'Challenge Kopi 4 Shot'),
+                        caption: 'Kantin TIM — Momen 1'
+                    },
+                    {
+                        primary: 'momen6-2.jpg',
+                        secondary: '1000142411.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VI', 'LEAF III • LOVE', 'Kantin TIM — Momen 2', 'DOKUMENTASI 2 / 3', 'Suasana Hangat Makan Siang'),
+                        caption: 'Kantin TIM — Momen 2'
+                    },
+                    {
+                        primary: 'momen6-3.jpg',
+                        secondary: '1000142412.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VI', 'LEAF III • LOVE', 'Kantin TIM — Momen 3', 'DOKUMENTASI 3 / 3', '13 Desember 2026 • 12:08 WIB'),
+                        caption: 'Kantin TIM — Momen 3'
+                    }
+                ]
             },
             {
                 id: 7,
@@ -1020,7 +1215,32 @@
                 theMoment: 'KITA SELFIE DENGAN POSE MONYET-MONYET LUCU SEPERTI KITA HA HA HA HA',
                 coreMemory: 'KAMU CAKEP BANGET PLEASEE AJSHAJSHAJHSJASAJJS, kita sempet kepencet video :v',
                 song: 'Best Friend - Rex Orange County',
-                photos: ["momen7-1.jpg", "momen7-2.jpg", "momen7-3.jpg", "momen7-4.jpg"]
+                photos: [
+                    {
+                        primary: 'momen7-1.jpg',
+                        secondary: '1000142430.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VII', 'LEAF III • LOVE', 'Trend Pose Monkey — 1', 'DOKUMENTASI 1 / 4', 'Caca Tutup Mulut & Apiw Tutup Mata'),
+                        caption: 'Trend Pose Monkey — 1'
+                    },
+                    {
+                        primary: 'momen7-2.jpg',
+                        secondary: '1000142431.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VII', 'LEAF III • LOVE', 'Trend Pose Monkey — 2', 'DOKUMENTASI 2 / 4', 'Caca Wink & Apiw Tutup Telinga'),
+                        caption: 'Trend Pose Monkey — 2'
+                    },
+                    {
+                        primary: 'momen7-3.jpg',
+                        secondary: '1000142432.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VII', 'LEAF III • LOVE', 'Trend Pose Monkey — 3', 'DOKUMENTASI 3 / 4', 'Pose Mikir & Salam Peace'),
+                        caption: 'Trend Pose Monkey — 3'
+                    },
+                    {
+                        primary: 'momen7-4.jpg',
+                        secondary: '1000142434.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VII', 'LEAF III • LOVE', 'Trend Pose Monkey — 4', 'DOKUMENTASI 4 / 4', 'Ekspresi Kaget & Tawa Kepencet Video'),
+                        caption: 'Trend Pose Monkey — 4'
+                    }
+                ]
             },
             {
                 id: 8,
@@ -1032,7 +1252,20 @@
                 theMoment: 'momen terakhir kita date, ini sedih banget sih karenaa harus berpisah sama kamuu padahal seru banget... apiw mauu selamanya pleasee bahagia bangett :(',
                 coreMemory: 'kamuu nangis dan apiw belikan teh poci, lalu kamu nangis gamau pulang',
                 song: 'seasons - wave to earth',
-                photos: ["momen8-1.jpg", "momen8-2.jpg"]
+                photos: [
+                    {
+                        primary: 'momen8-1.jpg',
+                        secondary: '1000141432.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VIII', 'LEAF IV • LUCK', 'Perpisahan di Stasiun Cikini — 1', 'DOKUMENTASI 1 / 2', 'Caca dengan Kalung Clover & Teh Poci'),
+                        caption: 'Perpisahan di Stasiun Cikini — 1'
+                    },
+                    {
+                        primary: 'momen8-2.jpg',
+                        secondary: '1000141434.jpg',
+                        fallbackUrl: createDocumentedMomentVisual('VIII', 'LEAF IV • LUCK', 'Perpisahan di Stasiun Cikini — 2', 'DOKUMENTASI 2 / 2', 'Sampai Bertemu di Date Berikutnya'),
+                        caption: 'Perpisahan di Stasiun Cikini — 2'
+                    }
+                ]
             }
         ]);
 
@@ -1239,33 +1472,33 @@
 
         function buildTarotStageCards() {
             const stage = document.getElementById('tarotStage');
+            if (!stage) return;
             stage.innerHTML = '';
 
             LOCKED_MEMORIES.forEach((mem, idx) => {
-                const coverPhoto = mem.photos[0].url;
-
+                const coverPhoto = normalizePhotoEntry(mem.photos[0], mem, 0);
                 const card = document.createElement('div');
                 card.id = `tarotCard-${idx}`;
-                card.className = 'tarot-card-item w-44 sm:w-52 h-64 sm:h-80 p-2.5 flex flex-col justify-between overflow-hidden';
+                card.className = 'tarot-card-item w-[178px] h-[276px] sm:w-[222px] sm:h-[344px] flex flex-col overflow-hidden';
                 card.onclick = () => {
                     if (isDraggingTarot) return;
-                    if (idx !== activeMemoryIdx) {
-                        jumpToTarotCard(idx);
-                    } else {
+                    if (idx === activeMemoryIdx) {
                         completeSlide3();
+                    } else {
+                        jumpToTarotCard(idx);
                     }
                 };
 
                 card.innerHTML = `
-                    <!-- Face Front (Active Center Card with Arched Frame) -->
-                    <div id="tarotFront-${idx}" class="w-full h-full rounded-xl overflow-hidden border border-gold-500/60 bg-obsidian-950 flex flex-col transition-opacity duration-300">
-                        <div class="py-1 px-2 bg-obsidian-900/95 border-b border-sage-400/30 flex items-center justify-between text-[8px] font-bold tracking-[0.18em] text-sage-300 uppercase">
+                    <!-- Face Front (Visible when Centered) -->
+                    <div id="tarotFront-${idx}" class="absolute inset-0 flex flex-col transition-opacity duration-300 opacity-0">
+                        <div class="py-1.5 px-2.5 bg-obsidian-950/95 border-b border-sage-400/30 flex items-center justify-between text-[8px] font-bold tracking-[0.18em] text-gold-400 uppercase">
                             <span>KARTU ${mem.roman}</span>
-                            <span class="text-gold-400">${mem.leafShort}</span>
+                            <span>${mem.leafShort}</span>
                         </div>
                         <div class="flex-1 relative overflow-hidden p-1.5 bg-obsidian-950">
                             <div class="w-full h-full rounded-t-full rounded-b-lg overflow-hidden border border-sage-300/40">
-                                <img src="${coverPhoto}" alt="${mem.title}" draggable="false" class="w-full h-full object-cover">
+                                <img src="${coverPhoto.primary}" data-primary="${coverPhoto.primary}" data-secondary="${coverPhoto.secondary}" data-svg-fallback="${coverPhoto.fallbackUrl}" onerror="handleSmartImgError(this)" alt="${mem.title}" draggable="false" class="w-full h-full object-cover">
                             </div>
                         </div>
                         <div class="py-1.5 px-2 bg-obsidian-900/95 border-t border-sage-400/30 text-center">
@@ -1499,6 +1732,12 @@
             const count = mem.photos.length;
             document.getElementById('photoCountBadge').textContent = `${activePhotoSubIdx + 1} / ${count}`;
 
+            const activePhoto = normalizePhotoEntry(mem.photos[activePhotoSubIdx] || mem.photos[0], mem, activePhotoSubIdx);
+            const captionEl = document.getElementById('detailPhotoCaption');
+            if (captionEl && activePhoto) {
+                captionEl.textContent = activePhoto.caption;
+            }
+
             const dotsContainer = document.getElementById('detailPhotoDots');
             dotsContainer.innerHTML = '';
             if (count > 1) {
@@ -1565,11 +1804,14 @@
             if (activePhotoSubIdx >= photos.length) activePhotoSubIdx = 0;
 
             const photoTrack = document.getElementById('detailPhotoTrack');
-            photoTrack.innerHTML = photos.map(pObj => `
+            photoTrack.innerHTML = photos.map((rawPhoto, pIdx) => {
+                const pObj = normalizePhotoEntry(rawPhoto, activeMem, pIdx);
+                return `
                 <div onclick="openLightboxCurrent()" class="w-full h-full flex-shrink-0 cursor-zoom-in">
-                    <img src="${pObj.url}" alt="${pObj.caption}" class="w-full h-full object-cover">
+                    <img src="${pObj.primary}" data-primary="${pObj.primary}" data-secondary="${pObj.secondary}" data-svg-fallback="${pObj.fallbackUrl}" onerror="handleSmartImgError(this)" alt="${pObj.caption}" class="w-full h-full object-cover">
                 </div>
-            `).join('');
+            `;
+            }).join('');
 
             const prevBtn = document.getElementById('prevPhotoBtn');
             const nextBtn = document.getElementById('nextPhotoBtn');
@@ -1589,10 +1831,24 @@
         }
 
         // ==================== FULLSCREEN LIGHTBOX ====================
+        function openLightboxCurrent() {
+            const modal = document.getElementById('lightboxModal');
+            updateLightboxContent();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
         function updateLightboxContent() {
             const mem = LOCKED_MEMORIES[activeMemoryIdx];
-            const photoObj = mem.photos[activePhotoSubIdx] || mem.photos[0];
-            document.getElementById('lightboxImg').src = photoObj.url;
+            const photoObj = normalizePhotoEntry(mem.photos[activePhotoSubIdx] || mem.photos[0], mem, activePhotoSubIdx);
+            const lbImg = document.getElementById('lightboxImg');
+            lbImg.dataset.fallbackStage = '0';
+            lbImg.dataset.primary = photoObj.primary;
+            lbImg.dataset.secondary = photoObj.secondary;
+            lbImg.dataset.svgFallback = photoObj.fallbackUrl;
+            lbImg.onerror = function () { handleSmartImgError(this); };
+            lbImg.src = photoObj.primary;
+
             document.getElementById('lightboxLeafTag').textContent = `KARTU ${mem.roman} • ${mem.leafBadge} (${activePhotoSubIdx + 1} / ${mem.photos.length})`;
             document.getElementById('lightboxTitle').textContent = mem.title;
             document.getElementById('lightboxCaption').textContent = photoObj.caption;
@@ -1612,27 +1868,23 @@
             }
         }
 
-        function openLightboxCurrent() {
-            updateLightboxContent();
-            const modal = document.getElementById('lightboxModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
         function closeLightbox() {
             const modal = document.getElementById('lightboxModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        // Initialize Locked Archive Application
-        window.addEventListener('DOMContentLoaded', () => {
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('resize', () => {
+            updateTarotDeckPositions();
+        });
+
+        window.onload = function () {
             renderStepper();
             buildTarotStageCards();
-            initGestures();
             renderSlide4Inspector();
-            window.addEventListener('resize', () => updateTarotDeckPositions(0));
-        });
+            initGestures();
+        };
     </script>
 </body>
 </html>
