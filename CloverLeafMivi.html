@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR CLOVER LEAF — MIVI (Mily & Vern)</title>
+
+    <!-- Google Fonts: Cinzel Decorative, Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: {
+                            950: '#070f0b',
+                            900: '#0d1912',
+                            850: '#122219',
+                            800: '#14261c',
+                            700: '#1e3829',
+                        },
+                        moss: {
+                            600: '#496b38',
+                            500: '#5e8748',
+                            400: '#8ec865',
+                        },
+                        sage: {
+                            200: '#e9f9db',
+                            300: '#d4f2b8',
+                            400: '#a3d977',
+                            500: '#8ec865',
+                            600: '#649243',
+                        },
+                        gold: {
+                            400: '#e5c558',
+                            500: '#d4af37',
+                        }
+                    },
+                    fontFamily: {
+                        decorative: ['"Cinzel Decorative"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        poem: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --hairline: rgba(163, 217, 119, 0.18);
+            --glow-sage: rgba(163, 217, 119, 0.58);
+            --slide-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html, body {
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            background-color: #070f0b;
+            color: #eef8e6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image:
+                linear-gradient(to right, rgba(163, 217, 119, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(163, 217, 119, 0.03) 1px, transparent 1px),
+                radial-gradient(circle at 50% 18%, rgba(73, 107, 56, 0.28) 0%, transparent 60%);
+            background-size: 74px 74px, 74px 74px, 100% 100%;
+        }
+
+        /* Luminous Emerald Typography Glow */
+        .text-glow {
+            color: #d4f2b8;
+            text-shadow:
+                0 0 12px rgba(163, 217, 119, 0.75),
+                0 0 28px rgba(142, 200, 101, 0.55),
+                0 0 52px rgba(100, 146, 67, 0.38);
+        }
+
+        .text-glow-gold {
+            color: #f3dc88;
+            text-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Giant Background Watermark */
+        .watermark-text {
+            font-family: 'Cinzel', serif;
+            font-weight: 800;
+            color: rgba(163, 217, 119, 0.032);
+            letter-spacing: 0.16em;
+            line-height: 0.88;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Hairline Borders */
+        .hairline-b { border-bottom: 1px solid var(--hairline); }
+        .hairline-t { border-top: 1px solid var(--hairline); }
+
+        /* Classical Roman Arch Frames */
+        .roman-arch {
+            border: 1px solid rgba(163, 217, 119, 0.18);
+            border-radius: 999px 999px 0 0;
+            background: linear-gradient(180deg, rgba(20, 38, 28, 0.45) 0%, rgba(7, 15, 11, 0.94) 100%);
+            box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.82);
+        }
+
+        /* Luminous Pill Buttons */
+        .btn-emerald-pill {
+            background: linear-gradient(180deg, #5c8446 0%, #456634 100%);
+            border: 1px solid rgba(212, 242, 184, 0.55);
+            box-shadow: 0 0 26px rgba(163, 217, 119, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+            transition: all 0.32s var(--slide-ease);
+        }
+        .btn-emerald-pill:hover {
+            background: linear-gradient(180deg, #6b9952 0%, #51773d 100%);
+            border-color: #e9f9db;
+            box-shadow: 0 0 36px rgba(163, 217, 119, 0.62), inset 0 1px 2px rgba(255, 255, 255, 0.38);
+            transform: translateY(-2px);
+        }
+        .btn-emerald-pill:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* 5-Slide Horizontal Viewport Track */
+        .slides-track {
+            display: flex;
+            width: 500vw;
+            height: calc(100dvh - 4.4rem);
+            transition: transform 0.78s var(--slide-ease);
+            will-change: transform;
+        }
+
+        .slide-panel {
+            width: 100vw;
+            height: 100%;
+            flex-shrink: 0;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Slide 2 Notification Radial Mist */
+        .emerald-mist {
+            background: radial-gradient(circle, rgba(163, 217, 119, 0.34) 0%, rgba(73, 107, 56, 0.14) 45%, transparent 72%);
+        }
+
+        /* Interactive 4-Leaf Clover Seal Leaves */
+        .clover-leaf-group {
+            transition: filter 0.45s var(--slide-ease), opacity 0.45s var(--slide-ease);
+            cursor: pointer;
+        }
+        .clover-leaf-group .leaf-petal {
+            fill: rgba(73, 107, 56, 0.24);
+            stroke: #a3d977;
+            stroke-width: 2;
+            stroke-linejoin: round;
+            transition: all 0.45s var(--slide-ease);
+        }
+        .clover-leaf-group .leaf-vein {
+            stroke: rgba(212, 242, 184, 0.35);
+            stroke-width: 1.15;
+            stroke-linecap: round;
+            fill: none;
+            transition: all 0.45s var(--slide-ease);
+        }
+        .clover-leaf-group:hover .leaf-petal {
+            fill: rgba(142, 200, 101, 0.42);
+            stroke: #e9f9db;
+            filter: drop-shadow(0 0 12px rgba(212, 242, 184, 0.78));
+        }
+        .clover-leaf-group:hover .leaf-vein {
+            stroke: rgba(233, 249, 219, 0.88);
+        }
+        .clover-leaf-group.lit .leaf-petal {
+            fill: url(#litLeafEmeraldGrad);
+            stroke: #e9f9db;
+            stroke-width: 2.35;
+            filter: drop-shadow(0 0 20px rgba(212, 242, 184, 0.95));
+        }
+        .clover-leaf-group.lit .leaf-vein {
+            stroke: #e9f9db;
+            stroke-width: 1.45;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+        }
+
+        /* Slide 3: Tarot Deck Smooth Horizontal Sliding Stage */
+        .tarot-stage {
+            position: relative;
+            width: 100%;
+            height: 365px;
+            touch-action: pan-y;
+            user-select: none;
+        }
+        @media (min-width: 640px) {
+            .tarot-stage { height: 415px; }
+        }
+
+        .tarot-card-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 1.1rem;
+            transition:
+                transform 0.64s var(--slide-ease),
+                opacity 0.55s var(--slide-ease),
+                box-shadow 0.55s var(--slide-ease),
+                border-color 0.45s ease;
+            will-change: transform, opacity;
+            border: 1px solid rgba(163, 217, 119, 0.34);
+            background: linear-gradient(165deg, #162b1f 0%, #0d1912 60%, #070f0b 100%);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.88);
+            cursor: pointer;
+        }
+
+        .tarot-card-item.dragging {
+            transition: none !important;
+        }
+
+        .tarot-card-item.is-center-card {
+            border: 2px solid #d4f2b8;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.96), 0 0 42px rgba(163, 217, 119, 0.52);
+            cursor: pointer;
+        }
+
+        /* Slide 4 Detail Horizontal Slide Transition */
+        @keyframes slideContentLeft {
+            from { opacity: 0; transform: translateX(46px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideContentRight {
+            from { opacity: 0; transform: translateX(-46px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in-left {
+            animation: slideContentLeft 0.5s var(--slide-ease) forwards;
+        }
+        .animate-slide-in-right {
+            animation: slideContentRight 0.5s var(--slide-ease) forwards;
+        }
+
+        /* Gentle Shake Animation for Locked Stepper */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.42s ease-in-out;
+        }
+
+        /* Floating & Sparkle Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(5deg); }
+        }
+        .animate-clover-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        @keyframes pulseSparkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+        .sparkle-twinkle {
+            animation: pulseSparkle 3s ease-in-out infinite;
+        }
+
+        /* Custom Thin Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(7, 15, 11, 0.5); }
+        ::-webkit-scrollbar-thumb { background: #1e3829; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8ec865; }
+    </style>
+</head>
+<body class="relative selection:bg-sage-400 selection:text-obsidian-950">
+
+    <!-- Giant Low-Opacity Background Watermark Letters -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0 flex flex-col justify-between py-6">
+        <div class="watermark-text text-[15vw] text-center whitespace-nowrap">MIVI • OUR</div>
+        <div class="watermark-text text-[15vw] text-center whitespace-nowrap">CLOVER LEAF</div>
+        <div class="watermark-text text-[14vw] text-center whitespace-nowrap">MILY & VERN</div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div class="flex items-center gap-3 px-5 py-2.5 rounded-full bg-obsidian-800/95 border border-sage-400/75 shadow-[0_0_28px_rgba(163,217,119,0.5)] backdrop-blur-md">
+            <span class="w-6 h-6 rounded-full bg-sage-300 text-obsidian-950 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4" viewBox="-80 -80 160 160" fill="currentColor">
+                    <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                    <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(90)"/>
+                    <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(180)"/>
+                    <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(270)"/>
+                </svg>
+            </span>
+            <div>
+                <p id="toastHead" class="text-[10px] font-bold tracking-[0.22em] text-sage-300 uppercase">CLOVER UNLOCKED</p>
+                <p id="toastSub" class="text-[9px] tracking-[0.15em] text-sage-400/90 uppercase">OUR CLOVER LEAF • MIVI</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOCKED TOP HEADER & 5-STEP SLIDE STEPPER ==================== -->
+    <header class="relative z-40 h-[4.4rem] bg-obsidian-950/92 backdrop-blur-md hairline-b px-3 sm:px-6 flex items-center justify-between gap-2">
+        
+        <!-- Left: Locked MIVI Monogram Emblem -->
+        <div class="flex items-center gap-2.5 flex-shrink-0 select-none">
+            <div class="w-11 h-11 rounded-lg border border-gold-500/55 bg-obsidian-850 flex flex-col items-center justify-center leading-none px-1 shadow-[0_0_16px_rgba(163,217,119,0.2)]">
+                <span class="font-cinzel font-extrabold text-xs tracking-widest text-sage-300">MIVI</span>
+                <span class="w-6 h-[1px] bg-gold-500/60 my-1"></span>
+                <span class="font-sans text-[6px] font-bold tracking-[0.22em] text-gold-400 uppercase">CLOVER</span>
+            </div>
+            <div class="hidden md:block">
+                <p class="font-cinzel text-xs font-bold tracking-[0.16em] text-sage-300 uppercase">MILY & VERN</p>
+                <p class="text-[9px] tracking-[0.18em] text-gold-400/85 uppercase">12 & 13 Des 2026</p>
+            </div>
+        </div>
+
+        <!-- Right: 5-Step Sequential Slide Progress Stepper -->
+        <nav id="slideStepperNav" aria-label="Progres Slide" class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1 px-1">
+            <!-- Rendered dynamically by JS -->
+        </nav>
+    </header>
+
+    <!-- ==================== 5-SLIDE HORIZONTAL VIEWPORT TRACK ==================== -->
+    <main class="relative z-10 w-screen h-[calc(100dvh-4.4rem)] overflow-hidden">
+        <div id="slidesTrack" class="slides-track" style="transform: translateX(0vw);">
+
+            <!-- ==================== SLIDE I: GERBANG (THE GATE) ==================== -->
+            <section id="slide-0" class="slide-panel flex flex-col items-center justify-center px-4 py-6">
+                
+                <!-- Classical Roman Arches Backdrop -->
+                <div class="max-w-5xl w-full mx-auto grid grid-cols-3 gap-4 sm:gap-8 absolute inset-x-4 top-6 bottom-0 pointer-events-none opacity-35">
+                    <div class="roman-arch"></div>
+                    <div class="roman-arch"></div>
+                    <div class="roman-arch"></div>
+                </div>
+
+                <!-- Centerpiece -->
+                <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
+                    
+                    <!-- Delicate Star-Orbit Lines & 4-Point Stars (✦) -->
+                    <svg class="w-[320px] sm:w-[560px] md:w-[680px] h-auto absolute -top-12 sm:-top-16 pointer-events-none opacity-95" viewBox="0 0 640 340" fill="none">
+                        <path d="M55 205 C140 30, 500 30, 585 205" stroke="url(#orbitalEmerald)" stroke-width="1.2"/>
+                        <path d="M105 268 C220 318, 420 318, 535 268" stroke="url(#orbitalEmerald)" stroke-width="1" stroke-dasharray="4 4"/>
+                        <ellipse cx="320" cy="165" rx="242" ry="102" transform="rotate(-7 320 165)" stroke="rgba(163, 217, 119, 0.25)" stroke-width="1"/>
+                        
+                        <!-- 4-Point Sparkles (✦) -->
+                        <path class="sparkle-twinkle" d="M122 65 L125 76 L136 79 L125 82 L122 93 L119 82 L108 79 L119 76 Z" fill="#e9f9db"/>
+                        <path class="sparkle-twinkle" style="animation-delay: 1.2s" d="M525 58 L528 70 L540 73 L528 76 L525 88 L522 76 L510 73 L522 70 Z" fill="#e9f9db"/>
+                        <path class="sparkle-twinkle" style="animation-delay: 2.1s" d="M180 255 L182 262 L189 264 L182 266 L180 273 L178 266 L171 264 L178 262 Z" fill="#d4af37"/>
+                        <circle cx="465" cy="52" r="2.2" fill="#d4f2b8"/>
+                        <circle cx="165" cy="98" r="2" fill="#d4f2b8"/>
+
+                        <defs>
+                            <linearGradient id="orbitalEmerald" x1="55" y1="120" x2="585" y2="120" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#a3d977" stop-opacity="0"/>
+                                <stop offset="50%" stop-color="#d4f2b8" stop-opacity="0.92"/>
+                                <stop offset="100%" stop-color="#a3d977" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Mathematically Symmetrical Glowing 4-Leaf Clover Emblem Above Title -->
+                    <div class="animate-clover-float mb-3">
+                        <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_22px_rgba(163,217,119,0.65)]" viewBox="-85 -85 170 185" fill="none">
+                            <!-- Graceful Slender Curved Stem -->
+                            <path d="M 0,10 C -4,44 -14,72 -28,90" stroke="#d4f2b8" stroke-width="3" stroke-linecap="round"/>
+                            <!-- 4 Identical Cordate (Heart-Shaped) Petals at 0°, 90°, 180°, 270° -->
+                            <g transform="rotate(0)">
+                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.28)" stroke="#d4f2b8" stroke-width="2"/>
+                                <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.7" stroke-width="1.1"/>
+                            </g>
+                            <g transform="rotate(90)">
+                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.28)" stroke="#d4f2b8" stroke-width="2"/>
+                                <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.7" stroke-width="1.1"/>
+                            </g>
+                            <g transform="rotate(180)">
+                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.28)" stroke="#d4f2b8" stroke-width="2"/>
+                                <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.7" stroke-width="1.1"/>
+                            </g>
+                            <g transform="rotate(270)">
+                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.28)" stroke="#d4f2b8" stroke-width="2"/>
+                                <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.7" stroke-width="1.1"/>
+                            </g>
+                            <!-- Central Jewel Ring -->
+                            <circle cx="0" cy="0" r="7" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
+                            <circle cx="0" cy="0" r="3.2" fill="#e9f9db"/>
+                        </svg>
+                    </div>
+
+                    <!-- Header Tag -->
+                    <div class="mb-3 px-4 py-1.5 rounded-full bg-obsidian-850/90 border border-gold-500/40 backdrop-blur-sm">
+                        <span class="text-[10px] sm:text-xs font-bold tracking-[0.26em] text-sage-300 uppercase">
+                            MILY & VERN • 12 & 13 DESEMBER 2026
+                        </span>
+                    </div>
+
+                    <!-- Glowing Serif Title -->
+                    <h1 class="font-decorative font-bold text-4xl sm:text-6xl md:text-7xl tracking-[0.06em] leading-[1.05] text-glow uppercase">
+                        OUR CLOVER<br>
+                        <span>LEAF</span>
+                    </h1>
+
+                    <!-- Opening Quote -->
+                    <p class="mt-4 max-w-lg font-poem italic text-lg sm:text-2xl text-sage-200/95 leading-relaxed px-2">
+                        "Setiap momen indah, terbagi bagaikan daun clover yang indah &lt;3"
+                    </p>
+
+                    <!-- Primary Pill CTA Button with Lock Icon -->
+                    <div class="mt-7 flex flex-col items-center gap-2.5">
+                        <button type="button" onclick="completeSlide1()" class="btn-emerald-pill px-7 py-3.5 rounded-full flex items-center gap-3.5 text-xs font-bold tracking-[0.22em] text-sage-200 uppercase">
+                            <span>UNLOCK OUR CLOVER LEAF</span>
+                            <span id="gateLockIcon" class="w-7 h-7 rounded-full bg-sage-300 text-obsidian-950 flex items-center justify-center shadow transition-transform duration-300">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C9.24 2 7 4.24 7 7v3H6c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8c0-1.1-.9-2-2-2h-1V7c0-2.76-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3v3H9V7c0-1.66 1.34-3 3-3zm0 10c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2z"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <span class="text-[10px] tracking-[0.2em] text-sage-400/80 uppercase">
+                            Sentuh untuk membuka arsip kenangan MIVI
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE II: SEGEL (SYMMETRICAL CLOVER SEAL) ==================== -->
+            <section id="slide-1" class="slide-panel flex flex-col items-center justify-center px-4 py-6 text-center">
+                
+                <!-- Atmospheric Radial Emerald Aura Glow -->
+                <div class="emerald-mist w-[340px] h-[340px] sm:w-[560px] sm:h-[440px] rounded-full absolute pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+                    <p class="text-[10px] sm:text-xs font-bold tracking-[0.52em] text-gold-400 uppercase mb-1.5">
+                        N O T I F I C A T I O N
+                    </p>
+                    <h2 class="font-sans font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-[0.14em] uppercase leading-tight">
+                        <span class="block text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.35)]">FIRST DATE</span>
+                        <span class="block text-glow mt-1">UNLOCKED</span>
+                    </h2>
+                    <p class="mt-2.5 text-[10px] sm:text-xs font-semibold tracking-[0.24em] text-sage-300/90 uppercase">
+                        12 & 13 DESEMBER 2026 • MILY & VERN ARCHIVE
+                    </p>
+
+                    <!-- Interactive 4-Leaf Clover Seal Card -->
+                    <div class="mt-4 sm:mt-5 p-5 sm:p-6 rounded-3xl bg-obsidian-900/88 border border-sage-400/35 backdrop-blur-md shadow-[0_0_48px_rgba(0,0,0,0.9)] flex flex-col items-center">
+                        <p id="cloverSealStatusText" class="text-[10px] font-bold tracking-[0.22em] text-sage-300 uppercase mb-2">
+                            SEGEL SEMANGGI: 0 / 4 DAUN MENYALA
+                        </p>
+
+                        <!-- Mathematically Symmetrical 340x340 Four-Leaf Clover Seal SVG -->
+                        <svg class="w-[245px] h-[245px] sm:w-[295px] sm:h-[295px] overflow-visible select-none" viewBox="0 0 340 340">
+                            <defs>
+                                <radialGradient id="litLeafEmeraldGrad" cx="50%" cy="65%" r="65%">
+                                    <stop offset="0%" stop-color="#e9f9db" stop-opacity="0.94"/>
+                                    <stop offset="45%" stop-color="#a3d977" stop-opacity="0.82"/>
+                                    <stop offset="100%" stop-color="#496b38" stop-opacity="0.9"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Concentric Astrolabe & Botanical Seal Rings -->
+                            <circle cx="170" cy="170" r="144" fill="none" stroke="rgba(163,217,119,0.2)" stroke-width="1" stroke-dasharray="3 5"/>
+                            <circle cx="170" cy="170" r="126" fill="none" stroke="rgba(212,242,184,0.3)" stroke-width="1.2"/>
+                            <circle cx="170" cy="170" r="118" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="0.8"/>
+
+                            <!-- Cardinal Degree Ticks -->
+                            <g stroke="rgba(212,175,55,0.55)" stroke-width="1.2">
+                                <line x1="170" y1="18" x2="170" y2="32"/>
+                                <line x1="170" y1="308" x2="170" y2="322"/>
+                                <line x1="18" y1="170" x2="32" y2="170"/>
+                                <line x1="308" y1="170" x2="322" y2="170"/>
+                            </g>
+                            <g fill="#d4af37" opacity="0.75">
+                                <circle cx="78" cy="78" r="2.2"/>
+                                <circle cx="262" cy="78" r="2.2"/>
+                                <circle cx="78" cy="262" r="2.2"/>
+                                <circle cx="262" cy="262" r="2.2"/>
+                            </g>
+
+                            <!-- Graceful Tapered Stem Emerging Between Lower Leaves -->
+                            <path d="M 170,182 C 170,224 156,268 134,296 C 132,299 136,302 139,299 C 163,270 175,226 173,182 Z" fill="rgba(163,217,119,0.58)" stroke="#d4f2b8" stroke-width="1"/>
+
+                            <!-- Centered Mathematically Symmetrical Four-Leaf Clover at (170, 170) -->
+                            <g transform="translate(170, 170) scale(1.38)">
+                                <!-- LEAF I: TOP (0 deg) — HOPE -->
+                                <g id="sealLeaf0" onclick="toggleCloverLeaf(0)" class="clover-leaf-group" transform="rotate(0)">
+                                    <path class="leaf-petal" d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                                    <path class="leaf-vein" d="M 0,-6 L 0,-50"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q -14,-36 -18,-53"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q 14,-36 18,-53"/>
+                                </g>
+
+                                <!-- LEAF II: RIGHT (90 deg) — FAITH -->
+                                <g id="sealLeaf1" onclick="toggleCloverLeaf(1)" class="clover-leaf-group" transform="rotate(90)">
+                                    <path class="leaf-petal" d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                                    <path class="leaf-vein" d="M 0,-6 L 0,-50"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q -14,-36 -18,-53"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q 14,-36 18,-53"/>
+                                </g>
+
+                                <!-- LEAF III: BOTTOM (180 deg) — LOVE -->
+                                <g id="sealLeaf2" onclick="toggleCloverLeaf(2)" class="clover-leaf-group" transform="rotate(180)">
+                                    <path class="leaf-petal" d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                                    <path class="leaf-vein" d="M 0,-6 L 0,-50"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q -14,-36 -18,-53"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q 14,-36 18,-53"/>
+                                </g>
+
+                                <!-- LEAF IV: LEFT (270 deg) — LUCK -->
+                                <g id="sealLeaf3" onclick="toggleCloverLeaf(3)" class="clover-leaf-group" transform="rotate(270)">
+                                    <path class="leaf-petal" d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                                    <path class="leaf-vein" d="M 0,-6 L 0,-50"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q -14,-36 -18,-53"/>
+                                    <path class="leaf-vein" d="M 0,-22 Q 14,-36 18,-53"/>
+                                </g>
+
+                                <!-- Geometric Center Jewel Ring -->
+                                <circle cx="0" cy="0" r="8.5" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
+                                <circle cx="0" cy="0" r="4.2" fill="#e9f9db"/>
+                            </g>
+
+                            <!-- Cardinal Leaf Labels Around Ring -->
+                            <text x="170" y="12" text-anchor="middle" fill="#a3d977" font-family="Cinzel, serif" font-size="8" font-weight="700" letter-spacing="2">LEAF I • HOPE</text>
+                            <text x="332" y="173" text-anchor="end" fill="#a3d977" font-family="Cinzel, serif" font-size="8" font-weight="700" letter-spacing="1.5">LEAF II • FAITH</text>
+                            <text x="170" y="335" text-anchor="middle" fill="#a3d977" font-family="Cinzel, serif" font-size="8" font-weight="700" letter-spacing="2">LEAF III • LOVE</text>
+                            <text x="8" y="173" text-anchor="start" fill="#a3d977" font-family="Cinzel, serif" font-size="8" font-weight="700" letter-spacing="1.5">LEAF IV • LUCK</text>
+                        </svg>
+
+                        <!-- 4 Leaf Interactive Pills -->
+                        <div class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
+                            <button type="button" onclick="toggleCloverLeaf(0)" id="leafBadge0" class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-sage-400/25 text-[9px] font-bold tracking-wider text-sage-400 uppercase transition-all">
+                                I. HOPE
+                            </button>
+                            <button type="button" onclick="toggleCloverLeaf(1)" id="leafBadge1" class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-sage-400/25 text-[9px] font-bold tracking-wider text-sage-400 uppercase transition-all">
+                                II. FAITH
+                            </button>
+                            <button type="button" onclick="toggleCloverLeaf(2)" id="leafBadge2" class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-sage-400/25 text-[9px] font-bold tracking-wider text-sage-400 uppercase transition-all">
+                                III. LOVE
+                            </button>
+                            <button type="button" onclick="toggleCloverLeaf(3)" id="leafBadge3" class="px-2.5 py-1 rounded-lg bg-obsidian-950 border border-sage-400/25 text-[9px] font-bold tracking-wider text-sage-400 uppercase transition-all">
+                                IV. LUCK
+                            </button>
+                        </div>
+
+                        <!-- Direct Action Button -->
+                        <button type="button" onclick="activateAllLeavesAndProceed()" class="mt-4 btn-emerald-pill px-6 py-2.5 rounded-full text-[11px] font-bold tracking-[0.2em] text-sage-200 uppercase">
+                            SENTUH UNTUK MEMBUKA SEGEL →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE III: DEK TAROT (8-CARD SMOOTH SLIDING DECK) ==================== -->
+            <section id="slide-2" class="slide-panel flex flex-col items-center justify-center px-3 sm:px-6 py-4">
+                
+                <!-- Classical Roman Arches Backdrop -->
+                <div class="max-w-5xl w-full mx-auto grid grid-cols-3 gap-4 sm:gap-7 absolute inset-x-4 top-6 bottom-0 pointer-events-none opacity-40">
+                    <div class="roman-arch"></div>
+                    <div class="roman-arch"></div>
+                    <div class="roman-arch"></div>
+                </div>
+
+                <div class="relative z-10 w-full max-w-6xl mx-auto flex flex-col items-center">
+                    
+                    <!-- Top Glowing Achievement Pill -->
+                    <div class="mb-2.5 inline-flex items-center gap-3 px-4 sm:px-5 py-1.5 rounded-full bg-moss-600/90 border border-sage-300/55 shadow-[0_0_24px_rgba(163,217,119,0.34)]">
+                        <span class="w-6 h-6 rounded-full bg-sage-300 text-obsidian-950 flex items-center justify-center flex-shrink-0 font-cinzel font-extrabold text-[10px]">
+                            VIII
+                        </span>
+                        <div class="text-left pr-1">
+                            <p class="text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-sage-200 uppercase">8 MEMORY RELICS UNLOCKED</p>
+                            <p class="text-[8px] font-semibold tracking-[0.22em] text-sage-300/90 uppercase">MILY & VERN • CLOVER TAROT DECK</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Counter & Swipe Hint -->
+                    <div class="flex items-center gap-3 mb-1.5">
+                        <span id="tarotCounterPill" class="px-3 py-0.5 rounded-full bg-obsidian-850 border border-gold-500/40 text-[10px] font-bold tracking-[0.22em] text-sage-300 uppercase">
+                            KARTU I / VIII
+                        </span>
+                        <span class="text-[10px] tracking-[0.16em] text-sage-400/80 uppercase hidden sm:inline">
+                            ← Geser / Klik Kartu Samping →
+                        </span>
+                    </div>
+
+                    <!-- 8-Card Smooth Horizontal Sliding Stage + Prev/Next Buttons -->
+                    <div class="relative w-full flex items-center justify-center">
+                        <button type="button" onclick="slideTarotCard(-1)" class="z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-obsidian-850/95 hover:bg-moss-600 border border-sage-400/55 text-sage-200 text-xl flex items-center justify-center transition-all shadow-[0_0_20px_rgba(0,0,0,0.85)] flex-shrink-0" aria-label="Kartu Sebelumnya">
+                            ‹
+                        </button>
+
+                        <div id="tarotStage" class="tarot-stage flex-1 overflow-visible">
+                            <!-- 8-card smooth sliding deck rendered by JS -->
+                        </div>
+
+                        <button type="button" onclick="slideTarotCard(1)" class="z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-obsidian-850/95 hover:bg-moss-600 border border-sage-400/55 text-sage-200 text-xl flex items-center justify-center transition-all shadow-[0_0_20px_rgba(0,0,0,0.85)] flex-shrink-0" aria-label="Kartu Berikutnya">
+                            ›
+                        </button>
+                    </div>
+
+                    <!-- Pagination Dots -->
+                    <div id="tarotPaginationDots" class="mt-2 flex items-center justify-center gap-1.5"></div>
+
+                    <!-- Glowing Cinzel Active Card Title & Leaf Badge -->
+                    <div class="mt-2.5 text-center flex flex-col items-center">
+                        <div class="px-6 sm:px-10 py-1.5 border-y border-sage-400/35 bg-obsidian-900/75 backdrop-blur-sm">
+                            <h3 id="tarotCenterTitle" class="font-cinzel text-lg sm:text-2xl md:text-3xl font-bold tracking-[0.1em] text-glow uppercase">
+                                THE PLACE WHERE IT ALL STARTED
+                            </h3>
+                        </div>
+                        <div class="mt-2 px-4 py-0.5 rounded-full bg-obsidian-850 border border-gold-500/45">
+                            <span id="tarotCenterBadge" class="text-[9px] sm:text-[10px] font-bold tracking-[0.26em] text-sage-300 uppercase">
+                                • LEAF I • HOPE • 12:00 • BLOK M SQUARE •
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button to Unlock Slide IV -->
+                    <div class="mt-3.5 flex flex-col items-center gap-1">
+                        <button type="button" onclick="completeSlide3()" class="btn-emerald-pill px-6 py-2.5 rounded-full text-[11px] font-bold tracking-[0.2em] text-sage-200 uppercase">
+                            BUKA DETAIL KENANGAN →
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE IV: ARSIP (DOCUMENTED MEMORY ARCHIVE) ==================== -->
+            <section id="slide-3" class="slide-panel px-3 sm:px-8 py-5 flex items-center">
+                <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
+                    
+                    <!-- 1. Left Column: Compact Scrollable Chapter Index (I - VIII) -->
+                    <div class="lg:col-span-3 flex flex-col justify-between bg-obsidian-900/78 rounded-2xl border border-sage-400/25 p-3.5 backdrop-blur-sm">
+                        <div>
+                            <div class="flex items-center justify-between pb-2.5 mb-2.5 hairline-b">
+                                <span class="text-[10px] font-bold tracking-[0.22em] text-sage-300 uppercase">CHAPTER INDEX</span>
+                                <span class="text-[9px] px-2 py-0.5 rounded-full bg-obsidian-800 text-gold-400 border border-gold-500/35 font-semibold">I – VIII</span>
+                            </div>
+
+                            <div id="chapterStackContainer" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[58vh] pb-1 lg:pb-0 pr-0.5">
+                                <!-- 8 chapter items injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="hidden lg:flex items-center justify-between pt-3 mt-3 hairline-t text-[9px] tracking-[0.18em] text-sage-400/75 uppercase">
+                            <span>MIVI ARCHIVE</span>
+                            <span>29 DOKUMENTASI</span>
+                        </div>
+                    </div>
+
+                    <!-- 2 + 3. Center & Right Columns: Story Relic + Multi-Photo Gallery Frame -->
+                    <div class="lg:col-span-9 rounded-2xl border border-sage-400/35 bg-gradient-to-br from-obsidian-850/95 via-obsidian-900/95 to-obsidian-950/95 p-5 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.94)] flex flex-col justify-between overflow-hidden">
+                        
+                        <div id="detailAnimatedWrapper" class="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-center h-full">
+                            
+                            <!-- Center 7 Cols: Story Relic -->
+                            <div class="md:col-span-7 flex flex-col justify-between h-full">
+                                <div>
+                                    <!-- Leaf & Chapter Badge -->
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-800 border border-gold-500/40 text-sage-300 text-[10px] font-bold tracking-[0.22em] uppercase">
+                                            <svg class="w-3.5 h-3.5 text-sage-400" viewBox="-80 -80 160 160" fill="currentColor">
+                                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z"/>
+                                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(90)"/>
+                                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(180)"/>
+                                                <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" transform="rotate(270)"/>
+                                            </svg>
+                                            <span id="inspectorEyebrow">KARTU I • LEAF I • HOPE</span>
+                                        </div>
+
+                                        <span id="inspectorTimePill" class="px-3 py-1 rounded-full bg-obsidian-950/90 border border-sage-400/25 text-[10px] font-semibold tracking-wider text-sage-300">
+                                            12:00 • Blok M Square
+                                        </span>
+                                    </div>
+
+                                    <!-- Memory Title -->
+                                    <h2 id="inspectorTitle" class="font-cinzel text-xl sm:text-3xl font-bold tracking-[0.06em] text-glow uppercase leading-tight mt-1">
+                                        THE PLACE WHERE IT ALL STARTED
+                                    </h2>
+
+                                    <!-- Two Structured Editorial Sections: THE MOMENT & CORE MEMORY -->
+                                    <div class="mt-4 space-y-3 text-xs sm:text-sm leading-relaxed text-gray-100/95">
+                                        <div class="p-3.5 rounded-xl bg-obsidian-950/75 border border-sage-400/20">
+                                            <span class="text-[10px] font-bold tracking-[0.22em] text-sage-400 uppercase block mb-1">THE MOMENT</span>
+                                            <p id="inspectorMomentText" class="leading-relaxed"></p>
+                                        </div>
+                                        <div class="p-3.5 rounded-xl bg-gradient-to-r from-obsidian-800/80 to-obsidian-950/80 border border-gold-500/30">
+                                            <span class="text-[10px] font-bold tracking-[0.22em] text-gold-400 uppercase block mb-1">CORE MEMORY</span>
+                                            <p id="inspectorCoreText" class="font-medium text-sage-200 leading-relaxed"></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Soundtrack Pill & Navigation Controls -->
+                                <div class="mt-4 pt-3.5 hairline-t space-y-3">
+                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-sage-400/25">
+                                        <span class="text-sage-400 text-xs">♪</span>
+                                        <span id="inspectorSongQuote" class="font-poem italic text-base text-sage-200">Golden Hour - JVKE</span>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <button type="button" onclick="navigateArchiveMemory(-1)" class="px-3.5 py-2 rounded-full bg-obsidian-800 hover:bg-moss-600 border border-sage-400/35 text-[10px] font-bold tracking-wider text-sage-200 uppercase transition-colors">
+                                                ← Sebelumnya
+                                            </button>
+                                            <button type="button" onclick="navigateArchiveMemory(1)" class="px-3.5 py-2 rounded-full bg-obsidian-800 hover:bg-moss-600 border border-sage-400/35 text-[10px] font-bold tracking-wider text-sage-200 uppercase transition-colors">
+                                                Berikutnya →
+                                            </button>
+                                        </div>
+
+                                        <button type="button" onclick="completeSlide4()" class="btn-emerald-pill px-4 sm:px-5 py-2 rounded-full text-[10px] sm:text-[11px] font-bold tracking-[0.16em] text-sage-200 uppercase">
+                                            BUKA KESAN & PESAN PENUTUP →
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right 5 Cols: Ornate Multi-Photo Gallery Frame with Smooth Horizontal Slide Animation -->
+                            <div class="md:col-span-5 flex flex-col items-center">
+                                <div id="detailPhotoFrame" class="relative w-full max-w-[295px] aspect-[4/5] rounded-t-full rounded-b-2xl p-2.5 bg-gradient-to-b from-gold-500/45 via-obsidian-700/80 to-sage-500/35 border border-sage-300/65 shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_32px_rgba(163,217,119,0.26)] overflow-hidden">
+                                    
+                                    <!-- Sliding Photo Viewport -->
+                                    <div class="w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-obsidian-950 relative">
+                                        <div id="detailPhotoTrack" class="flex h-full transition-transform duration-500" style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);">
+                                            <!-- Slides injected dynamically -->
+                                        </div>
+
+                                        <!-- Top Photo Counter Badge -->
+                                        <div id="photoCountBadge" class="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-obsidian-950/85 border border-sage-300/45 text-[10px] font-bold tracking-[0.2em] text-sage-200 uppercase z-10 backdrop-blur-sm">
+                                            1 / 1
+                                        </div>
+
+                                        <!-- Prev/Next Photo Controls (Visible if > 1 photo) -->
+                                        <button id="prevPhotoBtn" type="button" onclick="slideDetailPhoto(-1)" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian-950/85 hover:bg-moss-600 border border-sage-300/45 text-sage-200 items-center justify-center z-10 shadow-lg">
+                                            ‹
+                                        </button>
+                                        <button id="nextPhotoBtn" type="button" onclick="slideDetailPhoto(1)" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-obsidian-950/85 hover:bg-moss-600 border border-sage-300/45 text-sage-200 items-center justify-center z-10 shadow-lg">
+                                            ›
+                                        </button>
+
+                                        <!-- Zoom Lightbox Button -->
+                                        <button type="button" onclick="openLightboxCurrent()" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/88 border border-sage-300/50 text-[9px] font-bold tracking-wider text-sage-200 uppercase z-10 hover:bg-moss-600 transition-colors">
+                                            🔍 Perbesar
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Photo Dots Indicator -->
+                                <div id="detailPhotoDots" class="mt-3 flex items-center justify-center gap-1.5 min-h-[16px]"></div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE V: KESAN & PESAN PENUTUP (CLOSING LOVE LETTER) ==================== -->
+            <section id="slide-4" class="slide-panel flex flex-col items-center justify-center px-4 py-6">
+                
+                <!-- Atmospheric Radial Glow -->
+                <div class="emerald-mist w-[360px] h-[360px] sm:w-[620px] sm:h-[460px] rounded-full absolute pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl w-full mx-auto">
+                    
+                    <!-- Ornate Dark-Emerald Keepsake Letter Card -->
+                    <div class="relative rounded-3xl border border-gold-500/50 bg-gradient-to-b from-obsidian-850/95 via-obsidian-900/95 to-obsidian-950/95 p-6 sm:p-10 shadow-[0_28px_70px_rgba(0,0,0,0.95),0_0_45px_rgba(163,217,119,0.22)] text-center overflow-hidden">
+                        
+                        <!-- Decorative Corner Stars -->
+                        <span class="sparkle-twinkle absolute top-5 left-6 text-sage-300 text-sm">✦</span>
+                        <span class="sparkle-twinkle absolute top-5 right-6 text-gold-400 text-sm" style="animation-delay: 1s;">✦</span>
+                        <span class="sparkle-twinkle absolute bottom-5 left-6 text-gold-400 text-sm" style="animation-delay: 1.8s;">✦</span>
+                        <span class="sparkle-twinkle absolute bottom-5 right-6 text-sage-300 text-sm" style="animation-delay: 0.6s;">✦</span>
+
+                        <!-- Crown Symmetrical Glowing 4-Leaf Clover Seal -->
+                        <div class="flex justify-center mb-3">
+                            <div class="w-16 h-16 rounded-full bg-obsidian-950 border border-gold-500/60 flex items-center justify-center shadow-[0_0_25px_rgba(163,217,119,0.45)]">
+                                <svg class="w-11 h-11" viewBox="-80 -80 160 165" fill="none">
+                                    <path d="M 0,8 C -3,36 -11,60 -22,74" stroke="#d4f2b8" stroke-width="2.5" stroke-linecap="round"/>
+                                    <g transform="rotate(0)">
+                                        <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.35)" stroke="#e9f9db" stroke-width="2"/>
+                                    </g>
+                                    <g transform="rotate(90)">
+                                        <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.35)" stroke="#e9f9db" stroke-width="2"/>
+                                    </g>
+                                    <g transform="rotate(180)">
+                                        <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.35)" stroke="#e9f9db" stroke-width="2"/>
+                                    </g>
+                                    <g transform="rotate(270)">
+                                        <path d="M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z" fill="rgba(163,217,119,0.35)" stroke="#e9f9db" stroke-width="2"/>
+                                    </g>
+                                    <circle cx="0" cy="0" r="6" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
+                                    <circle cx="0" cy="0" r="2.8" fill="#e9f9db"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Header -->
+                        <p class="text-[10px] sm:text-xs font-bold tracking-[0.28em] text-gold-400 uppercase">
+                            UNTUK CACA TERSAYANG • KESAN & PESAN
+                        </p>
+                        <h2 class="font-decorative text-2xl sm:text-3xl font-bold text-glow uppercase mt-1">
+                            OUR CLOVER PROMISE
+                        </h2>
+
+                        <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold-500/70 to-transparent mx-auto my-4"></div>
+
+                        <!-- Exact Heartfelt Closing Message -->
+                        <div class="p-4 sm:p-6 rounded-2xl bg-obsidian-950/75 border border-sage-400/20">
+                            <p class="font-poem italic text-lg sm:text-2xl text-sage-200 leading-relaxed">
+                                "makasiii banyak yaa sayanggg udahh mau datangg, kamuu tuhh benerann secakep itu tauu sampaii aku kiraa aku halusinasi doangg karenaa kamu terlaluu perfectt huhuuu, ailopyuusoomuchhh dann date nyaa seruu banget pleaseee!! jangann tinggalinn apiww yaaa? apiww mauu selamanyaa sama kamuu &lt;3"
+                            </p>
+                        </div>
+
+                        <!-- Signature -->
+                        <div class="mt-5">
+                            <p class="font-cinzel text-xs sm:text-sm font-bold tracking-[0.2em] text-sage-300 uppercase">
+                                — Apiw (Vern) • 12 & 13 Desember 2026
+                            </p>
+                            <p class="text-[10px] tracking-[0.24em] text-gold-400/85 uppercase mt-1">
+                                MILY & VERN • FOREVER CLOVER ARCHIVE
+                            </p>
+                        </div>
+
+                        <!-- Subtle Replay / Return Buttons -->
+                        <div class="mt-6 pt-4 hairline-t flex flex-wrap items-center justify-center gap-3">
+                            <button type="button" onclick="goToSlide(3)" class="px-4 py-2 rounded-full bg-obsidian-800 hover:bg-moss-600 border border-sage-400/35 text-[10px] font-bold tracking-[0.16em] text-sage-200 uppercase transition-colors">
+                                ← Kembali ke Arsip
+                            </button>
+                            <button type="button" onclick="goToSlide(0)" class="px-4 py-2 rounded-full bg-obsidian-950 hover:bg-obsidian-800 border border-gold-500/35 text-[10px] font-bold tracking-[0.16em] text-gold-400 uppercase transition-colors">
+                                ↻ Ulangi dari Awal
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ==================== FULLSCREEN LIGHTBOX VIEWER (WITH SLIDE CONTROLS) ==================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/95 backdrop-blur-lg">
+        <button type="button" onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-obsidian-850 hover:bg-moss-600 border border-sage-400/45 text-sage-200 text-lg flex items-center justify-center z-20" aria-label="Tutup">
+            ✕
+        </button>
+
+        <button id="lbPrevBtn" type="button" onclick="slideDetailPhoto(-1); updateLightboxContent();" class="hidden absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-850/90 hover:bg-moss-600 border border-sage-400/45 text-sage-200 text-xl items-center justify-center z-20">
+            ‹
+        </button>
+        <button id="lbNextBtn" type="button" onclick="slideDetailPhoto(1); updateLightboxContent();" class="hidden absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-obsidian-850/90 hover:bg-moss-600 border border-sage-400/45 text-sage-200 text-xl items-center justify-center z-20">
+            ›
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center text-center">
+            <div class="relative max-h-[75vh] rounded-2xl overflow-hidden border border-sage-300/50 shadow-[0_0_55px_rgba(163,217,119,0.3)] bg-obsidian-900">
+                <img id="lightboxImg" src="" alt="Dokumentasi MIVI" class="max-h-[74vh] w-auto object-contain mx-auto">
+            </div>
+            <div class="mt-4 max-w-xl">
+                <p id="lightboxLeafTag" class="text-[10px] font-bold tracking-[0.25em] text-gold-400 uppercase"></p>
+                <h4 id="lightboxTitle" class="font-cinzel text-xl sm:text-2xl font-bold text-glow uppercase mt-1"></h4>
+                <p id="lightboxCaption" class="mt-1 text-xs sm:text-sm text-sage-200/90"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LOCKED ARCHIVE DATA & INTERACTION LOGIC ==================== -->
+    <script>
+        // Custom Illustrated Relic Frame Generator (representing each documented moment cleanly with zero external network failures)
+        function createDocumentedMomentVisual(roman, leafBadge, sceneTitle, photoLabel, subCaption, accentHex = '#a3d977') {
+            const heartLeaf = `M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600">
+                <defs>
+                    <radialGradient id="relicBg" cx="50%" cy="42%" r="68%">
+                        <stop offset="0%" stop-color="#1d3829"/>
+                        <stop offset="58%" stop-color="#0e1c14"/>
+                        <stop offset="100%" stop-color="#070f0b"/>
+                    </radialGradient>
+                    <linearGradient id="archStroke" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.85"/>
+                        <stop offset="50%" stop-color="${accentHex}" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#d4f2b8" stop-opacity="0.3"/>
+                    </linearGradient>
+                </defs>
+                <rect width="480" height="600" fill="url(#relicBg)"/>
+                
+                <!-- Roman Arch Border -->
+                <path d="M 32,568 L 32,230 A 208,208 0 0,1 448,230 L 448,568 Z" fill="rgba(13,25,18,0.65)" stroke="url(#archStroke)" stroke-width="2"/>
+                <path d="M 44,556 L 44,232 A 196,196 0 0,1 436,232 L 436,556 Z" fill="none" stroke="#d4f2b8" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 4"/>
+
+                <!-- Top Roman Numeral & Leaf Tag -->
+                <text x="240" y="92" text-anchor="middle" fill="#d4af37" font-family="Georgia, serif" font-size="14" font-weight="bold" letter-spacing="5">KARTU ${roman}</text>
+                <text x="240" y="116" text-anchor="middle" fill="#a3d977" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="4">${leafBadge}</text>
+
+                <!-- Astrolabe Halo & Symmetrical 4-Leaf Clover -->
+                <circle cx="240" cy="272" r="108" fill="none" stroke="#a3d977" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <circle cx="240" cy="272" r="88" fill="none" stroke="#d4af37" stroke-opacity="0.32" stroke-width="1"/>
+                
+                <g transform="translate(240, 272) scale(1.1)">
+                    <path d="M 0,8 C -3,40 -12,68 -24,84" fill="none" stroke="#d4f2b8" stroke-width="2.2" stroke-linecap="round"/>
+                    <g transform="rotate(0)">
+                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
+                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                    </g>
+                    <g transform="rotate(90)">
+                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
+                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                    </g>
+                    <g transform="rotate(180)">
+                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
+                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                    </g>
+                    <g transform="rotate(270)">
+                        <path d="${heartLeaf}" fill="${accentHex}" fill-opacity="0.24" stroke="#e9f9db" stroke-width="1.8"/>
+                        <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" fill="none" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                    </g>
+                    <circle cx="0" cy="0" r="6.5" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
+                    <circle cx="0" cy="0" r="3" fill="#e9f9db"/>
+                </g>
+
+                <!-- Documented Photo Title & Caption Plate -->
+                <rect x="64" y="418" width="352" height="106" rx="14" fill="rgba(7,15,11,0.85)" stroke="rgba(163,217,119,0.35)" stroke-width="1"/>
+                <text x="240" y="446" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="10" font-weight="bold" letter-spacing="3">${photoLabel}</text>
+                <text x="240" y="474" text-anchor="middle" fill="#e9f9db" font-family="Georgia, serif" font-size="16" font-weight="bold">${sceneTitle}</text>
+                <text x="240" y="500" text-anchor="middle" fill="#a3d977" font-family="sans-serif" font-size="11">${subCaption}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // 100% LOCKED (READ-ONLY) MEMORIES ARCHIVE FOR MIVI (MILY & VERN)
+        const LOCKED_MEMORIES = Object.freeze([
+            {
+                id: 1,
+                roman: 'I',
+                title: 'The Place Where It All Started',
+                leafShort: 'Hope',
+                leafBadge: 'LEAF I • HOPE',
+                timeLocation: '12:00 • Blok M Square',
+                theMoment: 'Ini tempat awal kita bertemu, dimana kita tidak tahu arah hingga nyasar ntah kemana walau akhirnya kita tetap berjumpa :>',
+                coreMemory: 'Apiw liat caca dari atas tanggaa, laluu caca kaget dan barang-barangnya berjatuhan xixixixi',
+                song: 'Golden Hour - JVKE',
+                photos: ["momen1.jpg"]
+            },
+            {
+                id: 2,
+                roman: 'II',
+                title: 'Day 1 Memories (JWF)',
+                leafShort: 'Faith',
+                leafBadge: 'LEAF II • FAITH',
+                timeLocation: '12:00-14:00 • JWF, Blok M',
+                theMoment: 'Momen ketika kita masuk JWF, jujur overated but tetep seru please karena ada caca dan kita keliling-keliling, meskipun ga sesuai ekspektasi tapi caca bikin pengalamannya jadi sempurna sihh :>',
+                coreMemory: 'CACA CAKEPP BANGET YAHH?!?!?! DAYUMM JADI PENGEN BELI KAMERA EHEHEHEH',
+                song: 'Until I Found You — Stephen Sanchez',
+                photos: ["momen2-1.jpg", "momen2-2.jpg", "momen2-3.jpg", "momen2-4.jpg"]
+            },
+            {
+                id: 3,
+                roman: 'III',
+                title: 'Day 1 Memories (Bioskop)',
+                leafShort: 'Faith',
+                leafBadge: 'LEAF II • FAITH',
+                timeLocation: '15:25 • Cinema XXI Blok M Square',
+                theMoment: 'MOMEN KEJAYAAN APIW AHAHAHAHA! disini lah apiw bisa dekat-dekat dan bermanja denganmu dan kita mengenggam tangan sepanjang film :P',
+                coreMemory: 'CACA CAKEP BANGET PLEASEE AJSHAJHSJAHS, APIW LEBIH BANYAK MANDANG KAMU DARIPADA FILMNYA :>',
+                song: 'Rahasia - Payung Teduh',
+                photos: ["momen3-1.jpg", "momen3-2.jpg", "momen3-3.jpg"]
+            },
+            {
+                id: 4,
+                roman: 'IV',
+                title: 'Day 1 Memories (PHOTOBOOTH)',
+                leafShort: 'Faith',
+                leafBadge: 'LEAF II • FAITH',
+                timeLocation: '18:00 • Blok M Square, Jakarta',
+                theMoment: 'FIRST TIME PHOTOBOOTH DAN INI LUCUU BANGETT PLEASEEE! KITA SAMA-SAMA PERTAMA KALI TAPI TERNYATA SESERU ITUU! WAJIB SIHH!',
+                coreMemory: 'we took something from eachother👀',
+                song: 'Blessed - Daniel Caesar',
+                photos: ["momen4-1.jpg", "momen4-2.jpg"]
+            },
+            {
+                id: 5,
+                roman: 'V',
+                title: 'Day 2 Memories (LIBRARY DATE)',
+                leafShort: 'Love',
+                leafBadge: 'LEAF III • LOVE',
+                timeLocation: '9:15 • Perpustakaan Ismail Marzuki, Jakarta',
+                theMoment: 'LIBRARY DATE!! disinii seruu banget pleasee kita keliling perpustakaan dan mencarii bukuu yang kita mauu dann bacaa barengg! udah gituuu mainn gamess banyakk :3',
+                coreMemory: 'kitaa mainn abcd 5 dasar, dengerin apiw yapping tentang blackhole, dan bermain ML :P',
+                song: 'You - Wave To Earth',
+                photos: ["momen5-1.jpg", "momen5-2.jpg", "momen5-3.jpg", "momen5-4.jpg", "momen5-5.jpg", "momen5-6,jpg", "momen5-7.jpg"]
+            },
+            {
+                id: 6,
+                roman: 'VI',
+                title: 'Day 2 Memories (Kantin TIM)',
+                leafShort: 'Love',
+                leafBadge: 'LEAF III • LOVE',
+                timeLocation: '12:00 • Kantin Taman Ismail Marzuki, Jakarta',
+                theMoment: 'INI LUCU BANGET PLEASEEE! APIWW JALANII CHALLENGE MINUM KOPI 4 SHOT DAN KITA MAKAN BERSAMA :>',
+                coreMemory: 'Kopi kenangan 4 shot dan lagu cafe kala itu AJSHJAHSJAHSJHS',
+                song: 'Berdua Saja - Payung Teduh',
+                photos: ["momen6-1.jpg", "momen6-2.jpg", "momen6-3.jpg"]
+            },
+            {
+                id: 7,
+                roman: 'VII',
+                title: 'Day 2 Memories (TREND POSE MONKEY)',
+                leafShort: 'Love',
+                leafBadge: 'LEAF III • LOVE',
+                timeLocation: '14:30 • Perpustakaan Ismail Marzuki, Jakarta',
+                theMoment: 'KITA SELFIE DENGAN POSE MONYET-MONYET LUCU SEPERTI KITA HA HA HA HA',
+                coreMemory: 'KAMU CAKEP BANGET PLEASEE AJSHAJSHAJHSJASAJJS, kita sempet kepencet video :v',
+                song: 'Best Friend - Rex Orange County',
+                photos: ["momen7-1.jpg", "momen7-2.jpg", "momen7-3.jpg", "momen7-4.jpg"]
+            },
+            {
+                id: 8,
+                roman: 'VIII',
+                title: 'Until Next Time (Stasiun Cikini)',
+                leafShort: 'Luck',
+                leafBadge: 'LEAF IV • LUCK',
+                timeLocation: '15:00 • Stasiun Cikini, Jakarta',
+                theMoment: 'momen terakhir kita date, ini sedih banget sih karenaa harus berpisah sama kamuu padahal seru banget... apiw mauu selamanya pleasee bahagia bangett :(',
+                coreMemory: 'kamuu nangis dan apiw belikan teh poci, lalu kamu nangis gamau pulang',
+                song: 'seasons - wave to earth',
+                photos: ["momen8-1.jpg", "momen8-2.jpg"]
+            }
+        ]);
+
+        // Sequential Slide Progression State
+        let currentSlide = 0;         // 0: Gerbang, 1: Segel, 2: Dek Tarot, 3: Arsip, 4: Pesan
+        let maxUnlockedSlide = 0;
+
+        // Slide 2 Clover Seal State
+        let litLeaves = [false, false, false, false];
+
+        // Slide 3 Tarot Sliding State
+        let activeMemoryIdx = 0;
+        let isDraggingTarot = false;
+        let dragStartX = 0;
+        let dragOffsetX = 0;
+
+        // Slide 4 Detail Photo Sliding State
+        let activePhotoSubIdx = 0;
+
+        const SLIDE_STEPS = [
+            { num: 'I', label: 'GERBANG' },
+            { num: 'II', label: 'SEGEL' },
+            { num: 'III', label: 'DEK TAROT' },
+            { num: 'IV', label: 'ARSIP' },
+            { num: 'V', label: 'PESAN' }
+        ];
+
+        function showToast(head, sub) {
+            const toast = document.getElementById('toastBanner');
+            document.getElementById('toastHead').textContent = head;
+            document.getElementById('toastSub').textContent = sub;
+            toast.classList.remove('opacity-0', '-translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-3');
+            }, 3000);
+        }
+
+        // ==================== SEQUENTIAL 5-SLIDE NAVIGATION ====================
+        function goToSlide(targetIdx) {
+            if (targetIdx < 0 || targetIdx > 4) return;
+            if (targetIdx > maxUnlockedSlide) {
+                const lockedBtn = document.getElementById(`stepperBtn-${targetIdx}`);
+                if (lockedBtn) {
+                    lockedBtn.classList.remove('animate-shake');
+                    void lockedBtn.offsetWidth;
+                    lockedBtn.classList.add('animate-shake');
+                }
+                showToast('SLIDE TERKUNCI', 'Selesaikan tahap saat ini terlebih dahulu');
+                return;
+            }
+
+            currentSlide = targetIdx;
+            const track = document.getElementById('slidesTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            renderStepper();
+        }
+
+        function renderStepper() {
+            const nav = document.getElementById('slideStepperNav');
+            nav.innerHTML = '';
+
+            SLIDE_STEPS.forEach((step, idx) => {
+                const isUnlocked = idx <= maxUnlockedSlide;
+                const isCurrent = idx === currentSlide;
+
+                const btn = document.createElement('button');
+                btn.id = `stepperBtn-${idx}`;
+                btn.type = 'button';
+                btn.onclick = () => goToSlide(idx);
+
+                if (isCurrent) {
+                    btn.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-full bg-moss-600 border border-sage-200 text-sage-200 text-[9px] sm:text-[10px] font-bold tracking-[0.15em] uppercase flex items-center gap-1.5 shadow-[0_0_16px_rgba(163,217,119,0.48)] whitespace-nowrap transition-all';
+                    btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sage-200 animate-pulse"></span><span>${step.num}. ${step.label}</span>`;
+                } else if (isUnlocked) {
+                    btn.className = 'px-2 sm:px-3 py-1.5 rounded-full bg-obsidian-850 hover:bg-obsidian-800 border border-sage-400/40 text-sage-300 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] uppercase flex items-center gap-1 whitespace-nowrap transition-all';
+                    btn.innerHTML = `<span class="text-sage-400">✓</span><span>${step.num}. ${step.label}</span>`;
+                } else {
+                    btn.className = 'px-2 sm:px-3 py-1.5 rounded-full bg-obsidian-900/80 border border-sage-400/15 text-sage-400/45 text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] uppercase flex items-center gap-1 whitespace-nowrap cursor-not-allowed';
+                    btn.innerHTML = `<span>🔒</span><span>${step.num}. ${step.label}</span>`;
+                }
+
+                nav.appendChild(btn);
+            });
+        }
+
+        // Slide I -> Slide II
+        function completeSlide1() {
+            const lockIcon = document.getElementById('gateLockIcon');
+            lockIcon.style.transform = 'scale(1.25) rotate(12deg)';
+            maxUnlockedSlide = Math.max(maxUnlockedSlide, 1);
+            showToast('GERBANG TERBUKA', 'Memasuki Slide II: Segel Semanggi');
+            setTimeout(() => {
+                lockIcon.style.transform = '';
+                goToSlide(1);
+            }, 260);
+        }
+
+        // Slide II -> Slide III
+        function toggleCloverLeaf(leafIndex) {
+            litLeaves[leafIndex] = true;
+            const leafEl = document.getElementById(`sealLeaf${leafIndex}`);
+            const badgeEl = document.getElementById(`leafBadge${leafIndex}`);
+            if (leafEl) leafEl.classList.add('lit');
+            if (badgeEl) {
+                badgeEl.className = 'px-2.5 py-1 rounded-lg bg-moss-600 border border-sage-200 text-[9px] font-bold tracking-wider text-sage-200 uppercase shadow-[0_0_12px_rgba(163,217,119,0.48)] transition-all';
+            }
+
+            const litCount = litLeaves.filter(Boolean).length;
+            document.getElementById('cloverSealStatusText').textContent = `SEGEL SEMANGGI: ${litCount} / 4 DAUN MENYALA`;
+
+            if (litCount === 4) {
+                maxUnlockedSlide = Math.max(maxUnlockedSlide, 2);
+                showToast('SEGEL SEMANGGI TERBUKA', 'Membuka 8 Kartu Tarot Kenangan...');
+                setTimeout(() => {
+                    goToSlide(2);
+                }, 520);
+            }
+        }
+
+        function activateAllLeavesAndProceed() {
+            [0, 1, 2, 3].forEach((i, delayIdx) => {
+                setTimeout(() => toggleCloverLeaf(i), delayIdx * 100);
+            });
+        }
+
+        // Slide III -> Slide IV
+        function completeSlide3() {
+            maxUnlockedSlide = Math.max(maxUnlockedSlide, 3);
+            activePhotoSubIdx = 0;
+            renderSlide4Inspector('left');
+            showToast('ARSIP KENANGAN TERBUKA', LOCKED_MEMORIES[activeMemoryIdx].title);
+            goToSlide(3);
+        }
+
+        // Slide IV -> Slide V
+        function completeSlide4() {
+            maxUnlockedSlide = Math.max(maxUnlockedSlide, 4);
+            showToast('PESAN PENUTUP TERBUKA', 'Dari Apiw untuk Caca <3');
+            goToSlide(4);
+        }
+
+        // ==================== SLIDE III: 8-CARD TAROT SMOOTH HORIZONTAL SLIDER ====================
+        function getTarotCardBackSVG(romanLabel) {
+            const heartLeafPath = `M 0,0 C -14,-10 -34,-26 -34,-46 C -34,-62 -20,-70 -8,-66 C -3,-64 -1,-59 0,-55 C 1,-59 3,-64 8,-66 C 20,-70 34,-62 34,-46 C 34,-26 14,-10 0,0 Z`;
+            return `
+                <svg class="w-full h-full text-sage-400 pointer-events-none" viewBox="0 0 200 280" fill="none">
+                    <rect x="8" y="8" width="184" height="264" rx="12" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.2"/>
+                    <rect x="14" y="14" width="172" height="252" rx="9" stroke="#d4af37" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="4 3"/>
+                    
+                    <circle cx="26" cy="26" r="2.2" fill="#d4af37"/>
+                    <circle cx="174" cy="26" r="2.2" fill="#d4af37"/>
+                    <circle cx="26" cy="254" r="2.2" fill="#d4af37"/>
+                    <circle cx="174" cy="254" r="2.2" fill="#d4af37"/>
+
+                    <path d="M92 38 A12 12 0 1 0 110 38 A9 9 0 1 1 92 38Z" fill="#d4f2b8" fill-opacity="0.8"/>
+                    <text x="100" y="64" text-anchor="middle" fill="#d4f2b8" font-family="Cinzel, serif" font-size="11" font-weight="700" letter-spacing="3">KARTU ${romanLabel}</text>
+
+                    <circle cx="100" cy="142" r="58" stroke="currentColor" stroke-opacity="0.38" stroke-width="0.9"/>
+                    <circle cx="100" cy="142" r="49" stroke="#d4af37" stroke-opacity="0.3" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+                    <!-- Mathematically Symmetrical 4-Leaf Clover Emblem Centered at (100, 142) -->
+                    <g transform="translate(100, 142) scale(0.68)">
+                        <path d="M 0,8 C 0,38 -10,64 -22,82" stroke="#d4f2b8" stroke-width="2.2" stroke-linecap="round"/>
+                        <g transform="rotate(0)">
+                            <path d="${heartLeafPath}" fill="rgba(163,217,119,0.24)" stroke="#d4f2b8" stroke-width="1.8"/>
+                            <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                        </g>
+                        <g transform="rotate(90)">
+                            <path d="${heartLeafPath}" fill="rgba(163,217,119,0.24)" stroke="#d4f2b8" stroke-width="1.8"/>
+                            <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                        </g>
+                        <g transform="rotate(180)">
+                            <path d="${heartLeafPath}" fill="rgba(163,217,119,0.24)" stroke="#d4f2b8" stroke-width="1.8"/>
+                            <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                        </g>
+                        <g transform="rotate(270)">
+                            <path d="${heartLeafPath}" fill="rgba(163,217,119,0.24)" stroke="#d4f2b8" stroke-width="1.8"/>
+                            <path d="M 0,-6 L 0,-49 M 0,-22 Q -13,-35 -17,-51 M 0,-22 Q 13,-35 17,-51" stroke="#e9f9db" stroke-opacity="0.65" stroke-width="1"/>
+                        </g>
+                        <circle cx="0" cy="0" r="6" fill="#070f0b" stroke="#d4af37" stroke-width="1.8"/>
+                        <circle cx="0" cy="0" r="2.8" fill="#e9f9db"/>
+                    </g>
+
+                    <line x1="42" y1="234" x2="158" y2="234" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.8"/>
+                    <text x="100" y="250" text-anchor="middle" fill="#a3d977" font-family="Cinzel, serif" font-size="7.5" letter-spacing="3.5">OUR CLOVER LEAF</text>
+                </svg>
+            `;
+        }
+
+        function slideTarotCard(delta) {
+            const total = LOCKED_MEMORIES.length;
+            activeMemoryIdx = (activeMemoryIdx + delta + total) % total;
+            updateTarotDeckPositions();
+        }
+
+        function jumpToTarotCard(targetIdx) {
+            if (targetIdx === activeMemoryIdx) return;
+            activeMemoryIdx = targetIdx;
+            updateTarotDeckPositions();
+        }
+
+        function buildTarotStageCards() {
+            const stage = document.getElementById('tarotStage');
+            stage.innerHTML = '';
+
+            LOCKED_MEMORIES.forEach((mem, idx) => {
+                const coverPhoto = mem.photos[0].url;
+
+                const card = document.createElement('div');
+                card.id = `tarotCard-${idx}`;
+                card.className = 'tarot-card-item w-44 sm:w-52 h-64 sm:h-80 p-2.5 flex flex-col justify-between overflow-hidden';
+                card.onclick = () => {
+                    if (isDraggingTarot) return;
+                    if (idx !== activeMemoryIdx) {
+                        jumpToTarotCard(idx);
+                    } else {
+                        completeSlide3();
+                    }
+                };
+
+                card.innerHTML = `
+                    <!-- Face Front (Active Center Card with Arched Frame) -->
+                    <div id="tarotFront-${idx}" class="w-full h-full rounded-xl overflow-hidden border border-gold-500/60 bg-obsidian-950 flex flex-col transition-opacity duration-300">
+                        <div class="py-1 px-2 bg-obsidian-900/95 border-b border-sage-400/30 flex items-center justify-between text-[8px] font-bold tracking-[0.18em] text-sage-300 uppercase">
+                            <span>KARTU ${mem.roman}</span>
+                            <span class="text-gold-400">${mem.leafShort}</span>
+                        </div>
+                        <div class="flex-1 relative overflow-hidden p-1.5 bg-obsidian-950">
+                            <div class="w-full h-full rounded-t-full rounded-b-lg overflow-hidden border border-sage-300/40">
+                                <img src="${coverPhoto}" alt="${mem.title}" draggable="false" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        <div class="py-1.5 px-2 bg-obsidian-900/95 border-t border-sage-400/30 text-center">
+                            <p class="font-cinzel text-[9.5px] font-bold text-sage-200 truncate uppercase">${mem.title}</p>
+                            <p class="text-[7.5px] text-sage-400 truncate mt-0.5">${mem.timeLocation}</p>
+                        </div>
+                    </div>
+
+                    <!-- Face Back (Symmetrical 4-Leaf Clover Tarot Back) -->
+                    <div id="tarotBack-${idx}" class="absolute inset-2.5 rounded-xl overflow-hidden flex items-center justify-center bg-obsidian-900 transition-opacity duration-300">
+                        ${getTarotCardBackSVG(mem.roman)}
+                    </div>
+                `;
+
+                stage.appendChild(card);
+            });
+
+            updateTarotDeckPositions();
+        }
+
+        function updateTarotDeckPositions(extraDragPx = 0) {
+            const total = LOCKED_MEMORIES.length;
+            const isMobile = window.innerWidth < 640;
+            const stepX1 = isMobile ? 128 : 215;
+            const stepX2 = isMobile ? 225 : 395;
+
+            LOCKED_MEMORIES.forEach((mem, idx) => {
+                const card = document.getElementById(`tarotCard-${idx}`);
+                const front = document.getElementById(`tarotFront-${idx}`);
+                const back = document.getElementById(`tarotBack-${idx}`);
+                if (!card) return;
+
+                let diff = (idx - activeMemoryIdx) % total;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+
+                let tx = 0;
+                let ty = 0;
+                let scale = 1;
+                let rot = 0;
+                let opacity = 1;
+                let zIndex = 10;
+
+                if (diff === 0) {
+                    tx = extraDragPx;
+                    ty = -10;
+                    scale = 1.06;
+                    rot = -1.5 + (extraDragPx * 0.02);
+                    opacity = 1;
+                    zIndex = 30;
+                    card.classList.add('is-center-card');
+                    front.style.opacity = '1';
+                    back.style.opacity = '0';
+                } else if (diff === -1) {
+                    tx = -stepX1 + extraDragPx * 0.65;
+                    ty = 6;
+                    scale = 0.84;
+                    rot = -6;
+                    opacity = 0.9;
+                    zIndex = 20;
+                    card.classList.remove('is-center-card');
+                    front.style.opacity = '0';
+                    back.style.opacity = '1';
+                } else if (diff === 1) {
+                    tx = stepX1 + extraDragPx * 0.65;
+                    ty = 6;
+                    scale = 0.84;
+                    rot = 6;
+                    opacity = 0.9;
+                    zIndex = 20;
+                    card.classList.remove('is-center-card');
+                    front.style.opacity = '0';
+                    back.style.opacity = '1';
+                } else if (diff === -2) {
+                    tx = -stepX2 + extraDragPx * 0.45;
+                    ty = 16;
+                    scale = 0.72;
+                    rot = -10;
+                    opacity = isMobile ? 0 : 0.72;
+                    zIndex = 10;
+                    card.classList.remove('is-center-card');
+                    front.style.opacity = '0';
+                    back.style.opacity = '1';
+                } else if (diff === 2) {
+                    tx = stepX2 + extraDragPx * 0.45;
+                    ty = 16;
+                    scale = 0.72;
+                    rot = 10;
+                    opacity = isMobile ? 0 : 0.72;
+                    zIndex = 10;
+                    card.classList.remove('is-center-card');
+                    front.style.opacity = '0';
+                    back.style.opacity = '1';
+                } else {
+                    tx = diff < 0 ? -stepX2 * 1.4 : stepX2 * 1.4;
+                    ty = 24;
+                    scale = 0.6;
+                    rot = 0;
+                    opacity = 0;
+                    zIndex = 1;
+                    card.classList.remove('is-center-card');
+                    front.style.opacity = '0';
+                    back.style.opacity = '1';
+                }
+
+                card.style.zIndex = zIndex;
+                card.style.opacity = opacity;
+                card.style.pointerEvents = opacity > 0.1 ? 'auto' : 'none';
+                card.style.transform = `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, 0) scale(${scale}) rotate(${rot}deg)`;
+            });
+
+            const activeMem = LOCKED_MEMORIES[activeMemoryIdx];
+            document.getElementById('tarotCenterTitle').textContent = activeMem.title;
+            document.getElementById('tarotCenterBadge').textContent = `• ${activeMem.leafBadge} • ${activeMem.timeLocation} •`;
+            document.getElementById('tarotCounterPill').textContent = `KARTU ${activeMem.roman} / VIII`;
+
+            const dotsWrap = document.getElementById('tarotPaginationDots');
+            dotsWrap.innerHTML = '';
+            LOCKED_MEMORIES.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.onclick = () => jumpToTarotCard(idx);
+                dot.className = idx === activeMemoryIdx
+                    ? 'w-6 h-1.5 rounded-full bg-sage-300 shadow-[0_0_10px_rgba(212,242,184,0.85)] transition-all'
+                    : 'w-2 h-1.5 rounded-full bg-sage-400/30 hover:bg-sage-400/70 transition-all';
+                dotsWrap.appendChild(dot);
+            });
+        }
+
+        function initGestures() {
+            const stage = document.getElementById('tarotStage');
+            let pointerDown = false;
+
+            stage.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                pointerDown = true;
+                isDraggingTarot = false;
+                dragStartX = e.clientX;
+                dragOffsetX = 0;
+                document.querySelectorAll('.tarot-card-item').forEach(el => el.classList.add('dragging'));
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!pointerDown) return;
+                dragOffsetX = e.clientX - dragStartX;
+                if (Math.abs(dragOffsetX) > 8) {
+                    isDraggingTarot = true;
+                    updateTarotDeckPositions(dragOffsetX);
+                }
+            });
+
+            window.addEventListener('pointerup', () => {
+                if (!pointerDown) return;
+                pointerDown = false;
+                document.querySelectorAll('.tarot-card-item').forEach(el => el.classList.remove('dragging'));
+
+                if (dragOffsetX < -46) {
+                    slideTarotCard(1);
+                } else if (dragOffsetX > 46) {
+                    slideTarotCard(-1);
+                } else {
+                    updateTarotDeckPositions(0);
+                }
+                setTimeout(() => { isDraggingTarot = false; }, 50);
+            });
+
+            // Touch Swipe on Slide IV Photo Frame
+            const photoFrame = document.getElementById('detailPhotoFrame');
+            let pStartX = 0;
+            photoFrame.addEventListener('touchstart', (e) => {
+                pStartX = e.touches[0].clientX;
+            }, { passive: true });
+            photoFrame.addEventListener('touchend', (e) => {
+                const diffX = e.changedTouches[0].clientX - pStartX;
+                if (diffX < -40) slideDetailPhoto(1);
+                if (diffX > 40) slideDetailPhoto(-1);
+            });
+
+            // Keyboard Left / Right Arrows
+            window.addEventListener('keydown', (e) => {
+                const lbOpen = !document.getElementById('lightboxModal').classList.contains('hidden');
+                if (lbOpen) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowRight') { slideDetailPhoto(1); updateLightboxContent(); }
+                    if (e.key === 'ArrowLeft') { slideDetailPhoto(-1); updateLightboxContent(); }
+                    return;
+                }
+                if (currentSlide === 2) {
+                    if (e.key === 'ArrowRight') slideTarotCard(1);
+                    if (e.key === 'ArrowLeft') slideTarotCard(-1);
+                } else if (currentSlide === 3) {
+                    if (e.key === 'ArrowRight') slideDetailPhoto(1);
+                    if (e.key === 'ArrowLeft') slideDetailPhoto(-1);
+                }
+            });
+        }
+
+        // ==================== SLIDE IV: ARCHIVE DETAIL & MULTI-PHOTO SLIDER ====================
+        function selectMemoryInArchive(idx) {
+            if (idx === activeMemoryIdx) return;
+            const direction = idx > activeMemoryIdx ? 'left' : 'right';
+            activeMemoryIdx = idx;
+            activePhotoSubIdx = 0;
+            updateTarotDeckPositions();
+            renderSlide4Inspector(direction);
+        }
+
+        function navigateArchiveMemory(delta) {
+            const total = LOCKED_MEMORIES.length;
+            const nextIdx = (activeMemoryIdx + delta + total) % total;
+            const direction = delta > 0 ? 'left' : 'right';
+            activeMemoryIdx = nextIdx;
+            activePhotoSubIdx = 0;
+            updateTarotDeckPositions();
+            renderSlide4Inspector(direction);
+        }
+
+        function slideDetailPhoto(delta) {
+            const mem = LOCKED_MEMORIES[activeMemoryIdx];
+            if (!mem || mem.photos.length <= 1) return;
+            activePhotoSubIdx = (activePhotoSubIdx + delta + mem.photos.length) % mem.photos.length;
+            updateDetailPhotoSlider();
+        }
+
+        function updateDetailPhotoSlider() {
+            const mem = LOCKED_MEMORIES[activeMemoryIdx];
+            const track = document.getElementById('detailPhotoTrack');
+            if (!mem || !track) return;
+
+            track.style.transform = `translateX(-${activePhotoSubIdx * 100}%)`;
+            const count = mem.photos.length;
+            document.getElementById('photoCountBadge').textContent = `${activePhotoSubIdx + 1} / ${count}`;
+
+            const dotsContainer = document.getElementById('detailPhotoDots');
+            dotsContainer.innerHTML = '';
+            if (count > 1) {
+                for (let i = 0; i < count; i++) {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.onclick = () => {
+                        activePhotoSubIdx = i;
+                        updateDetailPhotoSlider();
+                    };
+                    dot.className = i === activePhotoSubIdx
+                        ? 'w-5 h-1.5 rounded-full bg-sage-300 shadow-[0_0_8px_rgba(212,242,184,0.85)] transition-all'
+                        : 'w-1.5 h-1.5 rounded-full bg-sage-400/35 hover:bg-sage-400/70 transition-all';
+                    dotsContainer.appendChild(dot);
+                }
+            }
+        }
+
+        function renderSlide4Inspector(slideDirection = null) {
+            const stackContainer = document.getElementById('chapterStackContainer');
+            stackContainer.innerHTML = '';
+
+            LOCKED_MEMORIES.forEach((mem, idx) => {
+                const isActive = idx === activeMemoryIdx;
+                const itemBtn = document.createElement('button');
+                itemBtn.type = 'button';
+                itemBtn.onclick = () => selectMemoryInArchive(idx);
+                itemBtn.className = `flex-shrink-0 w-48 lg:w-full h-13 rounded-xl px-2.5 py-2 flex items-center gap-2.5 text-left transition-all border ${
+                    isActive
+                        ? 'border-sage-300 bg-obsidian-800 shadow-[0_0_20px_rgba(163,217,119,0.3)]'
+                        : 'border-sage-400/20 bg-obsidian-950/75 opacity-72 hover:opacity-100 hover:border-sage-400/45'
+                }`;
+
+                itemBtn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-obsidian-950 border ${isActive ? 'border-gold-400 text-gold-400' : 'border-sage-400/30 text-sage-400'} font-cinzel font-bold text-xs flex items-center justify-center flex-shrink-0">
+                        ${mem.roman}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <span class="block text-[8px] font-bold tracking-[0.18em] text-sage-400 uppercase">
+                            LEAF • ${mem.leafShort.toUpperCase()}
+                        </span>
+                        <p class="text-[11px] font-bold text-white truncate uppercase">${mem.title}</p>
+                    </div>
+                `;
+                stackContainer.appendChild(itemBtn);
+            });
+
+            const wrapper = document.getElementById('detailAnimatedWrapper');
+            if (slideDirection) {
+                wrapper.classList.remove('animate-slide-in-left', 'animate-slide-in-right');
+                void wrapper.offsetWidth;
+                wrapper.classList.add(slideDirection === 'left' ? 'animate-slide-in-left' : 'animate-slide-in-right');
+            }
+
+            const activeMem = LOCKED_MEMORIES[activeMemoryIdx];
+            document.getElementById('inspectorEyebrow').textContent = `KARTU ${activeMem.roman} • ${activeMem.leafBadge}`;
+            document.getElementById('inspectorTimePill').textContent = activeMem.timeLocation;
+            document.getElementById('inspectorTitle').textContent = activeMem.title;
+            document.getElementById('inspectorMomentText').textContent = activeMem.theMoment;
+            document.getElementById('inspectorCoreText').textContent = activeMem.coreMemory;
+            document.getElementById('inspectorSongQuote').textContent = activeMem.song;
+
+            const photos = activeMem.photos;
+            if (activePhotoSubIdx >= photos.length) activePhotoSubIdx = 0;
+
+            const photoTrack = document.getElementById('detailPhotoTrack');
+            photoTrack.innerHTML = photos.map(pObj => `
+                <div onclick="openLightboxCurrent()" class="w-full h-full flex-shrink-0 cursor-zoom-in">
+                    <img src="${pObj.url}" alt="${pObj.caption}" class="w-full h-full object-cover">
+                </div>
+            `).join('');
+
+            const prevBtn = document.getElementById('prevPhotoBtn');
+            const nextBtn = document.getElementById('nextPhotoBtn');
+            if (photos.length > 1) {
+                prevBtn.classList.remove('hidden');
+                prevBtn.classList.add('flex');
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('flex');
+            } else {
+                prevBtn.classList.add('hidden');
+                prevBtn.classList.remove('flex');
+                nextBtn.classList.add('hidden');
+                nextBtn.classList.remove('flex');
+            }
+
+            updateDetailPhotoSlider();
+        }
+
+        // ==================== FULLSCREEN LIGHTBOX ====================
+        function updateLightboxContent() {
+            const mem = LOCKED_MEMORIES[activeMemoryIdx];
+            const photoObj = mem.photos[activePhotoSubIdx] || mem.photos[0];
+            document.getElementById('lightboxImg').src = photoObj.url;
+            document.getElementById('lightboxLeafTag').textContent = `KARTU ${mem.roman} • ${mem.leafBadge} (${activePhotoSubIdx + 1} / ${mem.photos.length})`;
+            document.getElementById('lightboxTitle').textContent = mem.title;
+            document.getElementById('lightboxCaption').textContent = photoObj.caption;
+
+            const lbPrev = document.getElementById('lbPrevBtn');
+            const lbNext = document.getElementById('lbNextBtn');
+            if (mem.photos.length > 1) {
+                lbPrev.classList.remove('hidden');
+                lbPrev.classList.add('flex');
+                lbNext.classList.remove('hidden');
+                lbNext.classList.add('flex');
+            } else {
+                lbPrev.classList.add('hidden');
+                lbPrev.classList.remove('flex');
+                lbNext.classList.add('hidden');
+                lbNext.classList.remove('flex');
+            }
+        }
+
+        function openLightboxCurrent() {
+            updateLightboxContent();
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Initialize Locked Archive Application
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStepper();
+            buildTarotStageCards();
+            initGestures();
+            renderSlide4Inspector();
+            window.addEventListener('resize', () => updateTarotDeckPositions(0));
+        });
+    </script>
+</body>
+</html>
